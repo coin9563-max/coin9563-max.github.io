@@ -1022,7 +1022,7 @@ def page(title, body, root, dark=False, on='', desc='', og='og-card.jpg'):
 <meta property="og:image" content="https://coin9563-max.github.io/{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 </head><body class="{dark if isinstance(dark, str) else ('dark' if dark else '')}">
 <header class="top"><a class="name" href="{root}index.html">{SITE['name_ko']}<span>{SITE['name_en']}</span></a>
-<nav><a href="{root}projects.html" class="{'on' if on=='w' else ''}">Projects</a><a href="{root}publish.html" class="{'on' if on=='b' else ''}">Publish</a><a href="{root}practice.html" class="{'on' if on=='r' else ''}">Practice</a><a href="{root}process.html" class="{'on' if on=='p' else ''}">Lab</a><a href="{root}about.html" class="{'on' if on=='a' else ''}">About</a></nav></header>
+<nav><a href="{root}projects.html" class="{'on' if on=='w' else ''}">Projects</a><a href="{root}publish.html" class="{'on' if on=='b' else ''}">Publish</a><a href="{root}practice.html" class="{'on' if on=='r' else ''}">Experience</a><a href="{root}process.html" class="{'on' if on=='p' else ''}">Lab</a><a href="{root}about.html" class="{'on' if on=='a' else ''}">About</a></nav></header>
 <main>
 {body}
 <footer>© 2026 {SITE['name_ko']} {SITE['name_en']}</footer>
@@ -1124,8 +1124,8 @@ def ledger():
         else:
             rows.append(f'''<div class="lr"><span class="y">{E(i["year"])}</span><span class="th"></span><span class="t"><b>{E(i.get("org") or i["title"])}</b><small>{E(i["title"] if i.get("org") and i["title"]!=i["org"] else i["kind"])}</small></span><span class="r">{E(i.get("role") or i["kind"])}</span><span class="go"></span></div>''')
     return ''.join(rows)
-body = f'''<section class="ledh"><p class="pk">03 — Practice &amp; Activities</p><h1>Practice<br>&amp; Activities</h1><div class="lcol"><span>Year</span><span></span><span>Project · Office</span><span>Role</span></div></section><section class="ledger">{ledger()}</section>'''
-open(f'{OUT}/practice.html', 'w').write(page(f'Practice — {SITE["name_ko"]}', body, '', dark='ledpg', on='r'))
+body = f'''<section class="ledh"><p class="pk">03 — Experience</p><h1>Experience</h1><div class="lcol"><span>Year</span><span></span><span>Project · Office</span><span>Role</span></div></section><section class="ledger">{ledger()}</section>'''
+open(f'{OUT}/practice.html', 'w').write(page(f'Experience — {SITE["name_ko"]}', body, '', dark='ledpg', on='r'))
 
 # ---- 표지
 def cover():
@@ -1133,7 +1133,7 @@ def cover():
     feat=[i for i in PRACTICE if i.get('slug')]
     items=[('01','Projects','projects.html',f'설계 작업 {len(PROJECTS)}','PRJ'),
            ('02','Publish','publish.html',f'책 {sum(1 for x in PUBLISH if not x.get("paper"))} · 논문 {sum(1 for x in PUBLISH if x.get("paper"))}','PUB'),
-           ('03','Practice','practice.html',f'실무 · 활동 {len(PRACTICE)}','PRA'),
+           ('03','Experience','practice.html',f'경력 · 활동 {len(PRACTICE)}','EXP'),
            ('04','Lab','process.html','설계 판단 도구',''),
            ('05','About','about.html','소개 · 연락처','ABT')]
     import json as _j, html as _h
