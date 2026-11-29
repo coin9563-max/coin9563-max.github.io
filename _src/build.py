@@ -49,6 +49,18 @@ def pic(i, root, cls='', alt='', sizes='(max-width:860px) 70vw, min(92vw,1400px)
     srcset = f' srcset="{", ".join(ss + [f"{root}{p} {w}w"])}" sizes="{sizes}"' if ss else ''
     return f'<img class="{cls}" src="{root}{p}"{srcset} width="{w}" height="{h}" loading="lazy" decoding="async" alt="{E(alt)}">'
 
+def cov(i):
+    """표지 전환 이미지: 1400 축소본 대신 화면 폭에 맞는 고화질 버전(1600 · 2400 · 3200, 품질 88)"""
+    i = _hz(i); src = f'{SRC}/{i}.jpg'; W0 = Image.open(src).size[0]; out = []
+    for W in (1600, 2400, 3200):
+        if W > W0 * 1.05 and out: break
+        w = min(W, W0); dst = f'{OUT}/img/c{W}_{i}.jpg'
+        if not os.path.exists(dst):
+            im = Image.open(src).convert('RGB'); im.thumbnail((w, w * 3), Image.LANCZOS); im.save(dst, quality=88, subsampling=0, optimize=True, progressive=True)
+        out.append(f'img/c{W}_{i}.jpg {Image.open(dst).size[0]}w')
+        if w == W0: break
+    return ', '.join(out)
+
 def _hz(i):
     # 프로젝트 첫 화면 큰 이미지: 원본에서 3200px · 품질 90으로 따로 뽑은 hz_<id>.jpg가 있으면 그것을 쓴다
     return f'hz_{i}' if os.path.exists(f'{SRC}/hz_{i}.jpg') else i
@@ -823,8 +835,8 @@ function run(){stop();var S=lay();ps.forEach(function(p){p.classList.add('hung')
 var wason=false;new MutationObserver(function(){var on=bg.classList.contains('on');if(on===wason)return;wason=on;if(on){build();run();}else stop();}).observe(bg,{attributes:true,attributeFilter:['class']});
 addEventListener('resize',function(){if(built&&wason)lay();});})();
 // 표지 기본 배경: 대표 렌더 6장이 천천히 교차
-(function(){var c=document.querySelector('.cv0 .crl');if(!c)return;var a=[].slice.call(c.children);for(var j=a.length-1;j>0;j--){var r=Math.random()*(j+1)|0,t=a[j];a[j]=a[r];a[r]=t;}a.forEach(function(x){c.appendChild(x);});var f=c.children,f0=f[0].querySelector('img');f0.loading='eager';var i=0,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;f[0].classList.add('on');if(rm)return;
-setInterval(function(){if(document.hidden)return;var n=(i+1)%f.length,im=f[n].querySelector('img');if(im.loading==='lazy')im.loading='eager';f[i].classList.remove('on');f[n].classList.add('on');i=n;},5000);})();
+(function(){var c=document.querySelector('.cv0 .crl');if(!c)return;var a=[].slice.call(c.children);for(var j=a.length-1;j>0;j--){var r=Math.random()*(j+1)|0,t=a[j];a[j]=a[r];a[r]=t;}a.forEach(function(x){c.appendChild(x);});var f=c.children,ld=function(x){var m=x.querySelector('img');if(!m.getAttribute('src')){m.sizes='100vw';m.srcset=m.dataset.ss;m.src=m.dataset.s;}};ld(f[0]);if(f[1])ld(f[1]);var i=0,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;f[0].classList.add('on');if(rm)return;
+setInterval(function(){if(document.hidden)return;var n=(i+1)%f.length;ld(f[n]);ld(f[(n+1)%f.length]);f[i].classList.remove('on');f[n].classList.add('on');i=n;},5000);})();
 // 표지 Process 호버: 배경 그리드 위에 실험 도면(투라인 + 해치)이 칸에 맞춰 틱 단위로 생성됨
 (function(){var cv0=document.querySelector('.cv0');if(!cv0)return;var lk=document.querySelector('.cvm a[href$="process.html"]');if(!lk)return;
 var bgs=cv0.querySelectorAll('.bg'),bi=[].indexOf.call(document.querySelectorAll('.cvm a'),lk),bg=bgs[bi];if(!bg)return;
@@ -1162,7 +1174,7 @@ def cover():
     _CR=[('mosscape-oreum',['307','643','1604','663','665']),('alley-house',['298','4317','2077','4314','4315']),('spare-room',['280','320','317','347','321']),('in-between',['87','2079','2080','4318']),('stopover',['3101','4316','3097','3105','stp_s11','stp_s28']),('emptying-village',['2966','2914','2962','2970','2958','ev_school','ev_steps']),('deau-hannam',['sla_ext2','sla_int1','sla_int2','sla_ext1']),('rendering-challenge',['rnd_01','rnd_02','rnd_03','rnd_04','rnd_05','rnd_06','rnd_07','rnd_08','rnd_09','rnd_11','rnd_12'])]
     _PJ={p.get('slug'):p for p in PROJECTS+PRACTICE}
     _cl=[(_PJ[s],i) for s,ids in _CR if s in _PJ for i in ids if os.path.exists(f'{SRC}/{i}.jpg')]
-    CRL='<div class="crl" aria-hidden="true">'+''.join(f'<figure style="--k:{k}"><img src="{use(i,thumb=True)[0]}" alt=""{" loading=lazy" if k else ""}><figcaption>{E(p.get("no","")+" · " if p.get("no") else "")}{E(p["title"])}{" · "+p["year"] if p.get("year") else ""}</figcaption></figure>' for k,(p,i) in enumerate(_cl))+'</div>'
+    CRL='<div class="crl" aria-hidden="true">'+''.join(f'<figure style="--k:{k}"><img data-s="{use(i,thumb=True)[0]}" data-ss="{cov(i)}" alt=""><figcaption>{E(p.get("no","")+" · " if p.get("no") else "")}{E(p["title"])}{" · "+p["year"] if p.get("year") else ""}</figcaption></figure>' for k,(p,i) in enumerate(_cl))+'</div>'
     li=''.join(f'<li><a href="{h}" data-bg="{b}"><span class="n">{n}</span><span class="w">{t}</span></a></li>' for n,t,h,c,b in items)
     return f'''<section class="cv0">{CRL}<div class="cvo" aria-hidden="true"></div><div class="ifr" aria-hidden="true">{"".join(f'<img src="{u}" alt="">' for u in INTRO)}</div><div class="bgs">{"".join(f'<div class="bg" style="background-image:url({b})"></div>' if b and b not in ('PUB','PRA','PRJ','ABT') else (PRJ_BG if b=='PRJ' else PRA_BG if b=='PRA' else ABT_BG if b=='ABT' else '<div class="bg grid"></div>' if b!='PUB' else PUB_BG) for k,(*_,b) in enumerate(items))}</div>
 <div class="cvh"><p>Portfolio 2021–2026</p><h1>{SITE["name_ko"]}<span>{SITE["name_en"]}</span></h1></div>
