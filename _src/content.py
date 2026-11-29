@@ -144,7 +144,7 @@ dict(slug='stopover', tone='#d2ad78', dwg='3111', no='05', title='STOPOVER', sub
     ('wide',3989,'남측 입면도 — 정류장 쪽'),
   ]),
 
-dict(slug='emptying-village', tone='#b2c3cc', dwg='2950', no='06', title='비어가는 마을', sub='사라진 것들이 들어오는 집', year='2026',
+dict(slug='emptying-village', tone='#b2c3cc', dwg='2950', no='06', title='LOW TIDE', sub='비어가는 마을 — 사라진 것들이 들어오는 집', year='2026',
   kind='공모전 장려상 · 빈집 · 어촌 재생', hero=2914,
   meta=[('Location','전라남도 고흥군 포두면 오취마을'),('Year','2026'),('Type','공모전 — 빈집 · 어촌 재생'),('Award','한국공간디자인협회 · 장려상'),('Team','한승현 (팀장) · 이규연')],
   statement='비어가는 마을, 사라진 것들이 들어오는 집',
