@@ -540,6 +540,7 @@ pre.code.ask .f{color:var(--mute)}
 .lr .t small{display:block;font-size:13px;color:var(--mute);margin-top:4px}
 .lr .r{font-size:14px;color:#333}
 .lr .go{font-size:18px}
+.lg{display:flex;align-items:baseline;gap:14px;margin-top:9vh;padding-bottom:12px;border-bottom:2px solid #111}.ledger .lg:first-child{margin-top:0}.lg .n{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}.lg b{font-size:clamp(22px,2.4vw,32px);font-weight:600;letter-spacing:-.02em}.lg small{font-size:14px;color:var(--mute)}.lg em{margin-left:auto;font-style:normal;font-size:12px;color:var(--mute)}
 .lr.f:hover{background:#111;color:#f4f3ef;padding-left:16px;padding-right:16px}.lr.f:hover .r,.lr.f:hover small{color:#bbb}
 .lpv{position:fixed;left:0;top:0;width:320px;aspect-ratio:4/3;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .25s;z-index:30;box-shadow:0 20px 40px rgba(0,0,0,.3)}
 .lpv.on{opacity:1}
@@ -1114,17 +1115,28 @@ body = f'''<section class="shelfh"><p class="pk">02 — Publish</p><h1>Books</h1
 open(f'{OUT}/publish.html', 'w').write(page(f'Publish — {SITE["name_ko"]}', body, '', dark='pubpg', on='b'))
 
 # ---- Practice: 원장(Ledger)
+EXP_CATS=[('Internship','인턴'),('Freelance','프리랜서'),('Research Assistant','학부 연구조교'),('Academy & Award','아카데미 · 수상'),('Talk','강연')]
+def exp_cat(i):
+    r=(i.get('role') or '')+' '+(i.get('kind') or '')
+    if '강연' in r: return 'Talk'
+    if '인턴' in r: return 'Internship'
+    if '프리랜서' in r: return 'Freelance'
+    if 'RA' in r or '조교' in r: return 'Research Assistant'
+    return 'Academy & Award'
 def ledger():
     rows=[]
-    for i in PRACTICE:
-        if i.get('hide_in_list'): continue
-        if i.get('slug'):
-            s_,w,h=use(i['thumb'],thumb=True)
-            rows.append(f'''<a class="lr f" href="practice/{i["slug"]}.html" ><span class="y">{E(i["year"])}</span><span class="th"><img src="{s_}" alt="" loading="lazy"></span><span class="t"><b>{E(i["title"])}</b><small>{E(i.get("org") or i["kind"])}</small></span><span class="r">{E(i.get("role") or i["kind"])}</span><span class="go">→</span></a>''')
-        else:
-            rows.append(f'''<div class="lr"><span class="y">{E(i["year"])}</span><span class="th"></span><span class="t"><b>{E(i.get("org") or i["title"])}</b><small>{E(i["title"] if i.get("org") and i["title"]!=i["org"] else i["kind"])}</small></span><span class="r">{E(i.get("role") or i["kind"])}</span><span class="go"></span></div>''')
+    for n,(cat,ko) in enumerate(EXP_CATS):
+      grp=[i for i in PRACTICE if not i.get('hide_in_list') and exp_cat(i)==cat]
+      if not grp: continue
+      rows.append(f'<div class="lg"><span class="n">{n+1:02d}</span><b>{cat}</b><small>{ko}</small><em>{len(grp)}</em></div>')
+      for i in grp:
+          if i.get('slug'):
+              s_,w,h=use(i['thumb'],thumb=True)
+              rows.append(f'''<a class="lr f" href="practice/{i["slug"]}.html" ><span class="y">{E(i["year"])}</span><span class="th"><img src="{s_}" alt="" loading="lazy"></span><span class="t"><b>{E(i["title"])}</b><small>{E(i.get("org") or i["kind"])}</small></span><span class="r">{E(i.get("role") or i["kind"])}</span><span class="go">→</span></a>''')
+          else:
+              rows.append(f'''<div class="lr"><span class="y">{E(i["year"])}</span><span class="th"></span><span class="t"><b>{E(i.get("org") or i["title"])}</b><small>{E(i["title"] if i.get("org") and i["title"]!=i["org"] else i["kind"])}</small></span><span class="r">{E(i.get("role") or i["kind"])}</span><span class="go"></span></div>''')
     return ''.join(rows)
-body = f'''<section class="ledh"><p class="pk">03 — Experience</p><h1>Experience</h1><div class="lcol"><span>Year</span><span></span><span>Project · Office</span><span>Role</span></div></section><section class="ledger">{ledger()}</section>'''
+body = f'''<section class="ledh"><p class="pk">03 — Experience</p><h1>Experience</h1></section><section class="ledger">{ledger()}</section>'''
 open(f'{OUT}/practice.html', 'w').write(page(f'Experience — {SITE["name_ko"]}', body, '', dark='ledpg', on='r'))
 
 # ---- 표지
