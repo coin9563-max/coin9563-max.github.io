@@ -37,17 +37,21 @@ def small(i, W):
     # 모바일용 축소본 img/s{W}_{i}.jpg
     name = f'{i}.jpg'; dst = f'{OUT}/img/s{W}_{name}'
     if not os.path.exists(dst):
-        im = Image.open(f'{SRC}/{name}'); im.thumbnail((W, W * 3)); im.save(dst, quality=80, optimize=True, progressive=True)
+        im = Image.open(f'{SRC}/{name}'); im.thumbnail((W, W * 3), Image.LANCZOS); im.save(dst, quality=88 if name.startswith('hz_') else 80, subsampling=0 if name.startswith('hz_') else -1, optimize=True, progressive=True)
     return f'img/s{W}_{name}', Image.open(dst).size[0]
 
-def pic(i, root, cls='', alt='', sizes='(max-width:860px) 70vw, min(92vw,1400px)'):
+def pic(i, root, cls='', alt='', sizes='(max-width:860px) 70vw, min(92vw,1400px)', ws=(720, 1100)):
     p, w, h = use(i)
     ss = []
-    for W in (720, 1100):
+    for W in ws:
         if w > W * 1.15:
             sp, sw = small(i, W); ss.append(f'{root}{sp} {sw}w')
     srcset = f' srcset="{", ".join(ss + [f"{root}{p} {w}w"])}" sizes="{sizes}"' if ss else ''
     return f'<img class="{cls}" src="{root}{p}"{srcset} width="{w}" height="{h}" loading="lazy" decoding="async" alt="{E(alt)}">'
+
+def _hz(i):
+    # 프로젝트 첫 화면 큰 이미지: 원본에서 3200px · 품질 90으로 따로 뽑은 hz_<id>.jpg가 있으면 그것을 쓴다
+    return f'hz_{i}' if os.path.exists(f'{SRC}/hz_{i}.jpg') else i
 
 CSS = r"""
 :root{--serif:'Instrument Serif',Hahmlet,Georgia,serif;--bg:#f6f5f2;--fg:#1d1c1a;--mute:#86827b;--line:#dedad3;--acc:#c8572f;--max:1180px;--text:680px}
@@ -1159,7 +1163,7 @@ def detail(p, prv, nxt, folder, back):
     meta = ''.join(f'<dt>{E(a)}</dt><dd>' + (f'<a href="{E(b)}" target="_blank" rel="noopener">{E(b.split("//")[-1].rstrip("/"))} ↗</a>' if b.startswith('http') else E(b)) + '</dd>' for a, b in p['meta'])
     en = f'<p class="en">{E(p["intro_en"])}</p>' if p.get('intro_en') else ''
     sub = f'<small>{E(p["sub"])}</small>' if p.get('sub') else ''
-    hero = block(('video', p['hero_video']), r).replace('class="blk vid"', 'class="hero"') if p.get('hero_video') else f'<div class="hero">{pic(p["hero"], r, alt=p["title"])}</div>'
+    hero = block(('video', p['hero_video']), r).replace('class="blk vid"', 'class="hero"') if p.get('hero_video') else f'<div class="hero">{pic(_hz(p["hero"]), r, alt=p["title"], sizes="100vw", ws=(800, 1200, 1800, 2400)).replace('loading="lazy"', 'fetchpriority="high"')}</div>'
     no = f'{p["no"]} — ' if p.get('no') else ''
     head = f'''{hero}
 <section class="phead"><div><div class="no">{no}{E(p["kind"])}</div><h1>{E(p["title"])}{sub}</h1><dl>{meta}</dl></div>
