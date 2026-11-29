@@ -1115,12 +1115,11 @@ body = f'''<section class="shelfh"><p class="pk">02 — Publish</p><h1>Books</h1
 open(f'{OUT}/publish.html', 'w').write(page(f'Publish — {SITE["name_ko"]}', body, '', dark='pubpg', on='b'))
 
 # ---- Practice: 원장(Ledger)
-EXP_CATS=[('Internship','인턴'),('Freelance','프리랜서'),('Research Assistant','학부 연구조교'),('Academy & Award','아카데미 · 수상'),('Talk','강연')]
+EXP_CATS=[('Internship & Freelance','인턴 · 프리랜서'),('Research Assistant','학부 연구조교'),('Academy & Award','아카데미 · 수상'),('Talk','강연')]
 def exp_cat(i):
     r=(i.get('role') or '')+' '+(i.get('kind') or '')
     if '강연' in r: return 'Talk'
-    if '인턴' in r: return 'Internship'
-    if '프리랜서' in r: return 'Freelance'
+    if '인턴' in r or '프리랜서' in r: return 'Internship & Freelance'
     if 'RA' in r or '조교' in r: return 'Research Assistant'
     return 'Academy & Award'
 def ledger():
