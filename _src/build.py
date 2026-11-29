@@ -1022,6 +1022,7 @@ CSS += """
 .ixl .t{font-weight:300;letter-spacing:-.035em}
 .cvm .w{font-weight:300;letter-spacing:-.035em}
 """
+CSS += '.bklk{display:block;position:relative;color:#fff}.bklk span{position:absolute;left:12px;bottom:12px;font-size:13px;padding:6px 10px;background:#0d0c0bcc;border-radius:2px;opacity:.85;transition:opacity .2s}.bklk:hover span{opacity:1}.bklk img{transition:transform .4s}.bklk:hover img{transform:scale(1.015)}'
 CSSV=_hl.md5(CSS.encode()).hexdigest()[:8]
 def page(title, body, root, dark=False, on='', desc='', og='og-card.jpg'):
     return f"""<!doctype html>
@@ -1063,7 +1064,8 @@ def block(b, root):
             tmpl = ' '.join(f'{r:.3f}fr' for r in rs)
         else:
             tmpl = f'repeat({cols},1fr)'
-        imgs = ''.join(f'<div>{pic(i, root, sizes="(max-width:860px) 50vw, 46vw")}</div>' for i in ids)
+        _bk = {str(x['img']): x['slug'] for x in PUBLISH if x.get('slug') and not x.get('paper')}
+        imgs = ''.join(f'<div><a class="bklk" href="{root}publish/{_bk[str(i)]}.html">{pic(i, root, sizes="(max-width:860px) 50vw, 46vw")}<span>책 펼쳐보기 →</span></a></div>' if str(i) in _bk else f'<div>{pic(i, root, sizes="(max-width:860px) 50vw, 46vw")}</div>' for i in ids)
         cap = f'<figcaption>{E(b[2])}</figcaption>' if b[2] else ''
         return f'<figure class="blk"><div class="row {"g" if k=="grid" else ""}" style="grid-template-columns:{tmpl}">{imgs}</div>{cap}</figure>'
     if k == 'video':

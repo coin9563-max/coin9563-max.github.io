@@ -660,3 +660,4 @@ html.cviing,html.cviing body{background:#0e0e0d;overflow:hidden}
 .cvh h1 span{font-family:'Instrument Serif',serif;font-size:.36em;font-weight:400;letter-spacing:-.005em;color:#cfcabf;margin-top:.35em}
 .ixl .t{font-weight:300;letter-spacing:-.035em}
 .cvm .w{font-weight:300;letter-spacing:-.035em}
+.bklk{display:block;position:relative;color:#fff}.bklk span{position:absolute;left:12px;bottom:12px;font-size:13px;padding:6px 10px;background:#0d0c0bcc;border-radius:2px;opacity:.85;transition:opacity .2s}.bklk:hover span{opacity:1}.bklk img{transition:transform .4s}.bklk:hover img{transform:scale(1.015)}
