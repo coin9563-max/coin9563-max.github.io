@@ -1115,10 +1115,11 @@ body = f'''<section class="shelfh"><p class="pk">02 — Publish</p><h1>Books</h1
 open(f'{OUT}/publish.html', 'w').write(page(f'Publish — {SITE["name_ko"]}', body, '', dark='pubpg', on='b'))
 
 # ---- Practice: 원장(Ledger)
-EXP_CATS=[('Internship & Freelance','인턴 · 프리랜서'),('Research Assistant','학부 연구조교'),('Academy & Award','아카데미 · 수상'),('Lecture','강연')]
+EXP_CATS=[('Internship & Freelance','인턴 · 프리랜서'),('Research Assistant','학부 연구조교'),('Academy & Award','아카데미 · 수상'),('Lecture','강연'),('Rendering','렌더링')]
 def exp_cat(i):
     r=(i.get('role') or '')+' '+(i.get('kind') or '')
     if '강연' in r: return 'Lecture'
+    if '렌더링 챌린지' in r: return 'Rendering'
     if '인턴' in r or '프리랜서' in r: return 'Internship & Freelance'
     if 'RA' in r or '조교' in r: return 'Research Assistant'
     return 'Academy & Award'
@@ -1158,9 +1159,8 @@ def cover():
     phs.sort(key=lambda r: r[1].startswith('SLA'))
     PRA_BG='<div class="bg prag" data-p="'+_h.escape(_j.dumps(phs,ensure_ascii=False))+'" data-cam="'+_h.escape(open(os.path.join(os.path.dirname(__file__),'cover_cam.svg')).read())+'" data-pin="'+_h.escape(open(os.path.join(os.path.dirname(__file__),'cover_pin.svg')).read())+'"></div>'
     ABT_BG='<div class="bg grid abtg">'+open(os.path.join(os.path.dirname(__file__),'cover_seoul.svg')).read()+'</div>'
-    _CR=[('mosscape-oreum',['307','643','1604','663','665']),('alley-house',['298','4317','2077','4314','4315']),('spare-room',['280','320','317','347','321']),('in-between',['87','2079','2080','4318']),('stopover',['3101','4316','3097','3105','stp_s11','stp_s28']),('emptying-village',['2966','2914','2962','2970','2958','ev_school','ev_steps']),('deau-hannam',['sla_ext2','sla_int1','sla_int2','sla_ext1']),('_rnd',['rnd_01','rnd_02','rnd_03','rnd_04','rnd_05','rnd_06','rnd_07','rnd_08','rnd_09','rnd_11','rnd_12'])]
+    _CR=[('mosscape-oreum',['307','643','1604','663','665']),('alley-house',['298','4317','2077','4314','4315']),('spare-room',['280','320','317','347','321']),('in-between',['87','2079','2080','4318']),('stopover',['3101','4316','3097','3105','stp_s11','stp_s28']),('emptying-village',['2966','2914','2962','2970','2958','ev_school','ev_steps']),('deau-hannam',['sla_ext2','sla_int1','sla_int2','sla_ext1']),('rendering-challenge',['rnd_01','rnd_02','rnd_03','rnd_04','rnd_05','rnd_06','rnd_07','rnd_08','rnd_09','rnd_11','rnd_12'])]
     _PJ={p.get('slug'):p for p in PROJECTS+PRACTICE}
-    _PJ['_rnd']={'title':'Rendering Study','year':''}
     _cl=[(_PJ[s],i) for s,ids in _CR if s in _PJ for i in ids if os.path.exists(f'{SRC}/{i}.jpg')]
     CRL='<div class="crl" aria-hidden="true">'+''.join(f'<figure style="--k:{k}"><img src="{use(i,thumb=True)[0]}" alt=""{" loading=lazy" if k else ""}><figcaption>{E(p.get("no","")+" · " if p.get("no") else "")}{E(p["title"])}{" · "+p["year"] if p.get("year") else ""}</figcaption></figure>' for k,(p,i) in enumerate(_cl))+'</div>'
     li=''.join(f'<li><a href="{h}" data-bg="{b}"><span class="n">{n}</span><span class="w">{t}</span></a></li>' for n,t,h,c,b in items)
