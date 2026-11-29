@@ -54,7 +54,7 @@
   // 입력
   prevB.onclick=()=>turn(-1); nextB.onclick=()=>turn(1);
   book.addEventListener('click',e=>{ const r=book.getBoundingClientRect(); turn(e.clientX<r.left+r.width/2?-1:1); });
-  addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();turn(1);} if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();turn(-1);} if(e.key==='Escape') location.href=B.back; if(e.key==='Home'){s=0;pg=1;render();} if(e.key==='End'){s=S.length-1;pg=N;render();} });
+  addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();turn(1);} if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();turn(-1);} if(e.key==='Escape'){ if(window.parent!==window) window.parent.postMessage('bk-close','*'); else location.href=B.back; } if(e.key==='Home'){s=0;pg=1;render();} if(e.key==='End'){s=S.length-1;pg=N;render();} });
   let x0=null,y0=0; addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
   addEventListener('touchend',e=>{ if(x0===null)return; const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)) turn(dx<0?1:-1); x0=null; },{passive:true});
   mq.addEventListener('change',()=>{ if(mq.matches){ pg=S[s][0]||S[s][1]; } else { s=pg<=1?0:Math.floor(pg/2); } single=mq.matches; render(); });

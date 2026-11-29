@@ -3,8 +3,8 @@
 <title>FROM CITY TO EARTH — 한승현</title>
 <meta name="description" content="MOSSCAPE OREUM 졸업전시 책자"><meta property="og:title" content="FROM CITY TO EARTH">
 <meta property="og:image" content="https://coin9563-max.github.io/book/from-city-to-earth/01.jpg">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;600&amp;family=Nanum+Pen+Script&amp;display=swap"><link rel="stylesheet" href="../style.css?v=14fec842"></head>
-<body class="dark bookpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;600&amp;family=Nanum+Pen+Script&amp;display=swap"><link rel="stylesheet" href="../style.css?v=f7bbd26c"></head>
+<body class="dark bookpg"><script>if(/[?&]embed/.test(location.search))document.documentElement.classList.add('embed');</script>
 <header class="top"><a class="name" href="../publish.html">← 한승현<span>Publish</span></a><span class="bt">FROM CITY TO EARTH <em>졸업전시 책자 · 2026</em></span></header>
 <div class="stage"><div id="book"><div class="pg L"></div><div class="pg R"></div><i class="spine"></i></div></div>
 <div class="bctl"><button id="pv" aria-label="이전">‹</button><span id="cnt"></span><button id="nx" aria-label="다음">›</button></div>
@@ -65,7 +65,7 @@
   // 입력
   prevB.onclick=()=>turn(-1); nextB.onclick=()=>turn(1);
   book.addEventListener('click',e=>{ const r=book.getBoundingClientRect(); turn(e.clientX<r.left+r.width/2?-1:1); });
-  addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();turn(1);} if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();turn(-1);} if(e.key==='Escape') location.href=B.back; if(e.key==='Home'){s=0;pg=1;render();} if(e.key==='End'){s=S.length-1;pg=N;render();} });
+  addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();turn(1);} if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();turn(-1);} if(e.key==='Escape'){ if(window.parent!==window) window.parent.postMessage('bk-close','*'); else location.href=B.back; } if(e.key==='Home'){s=0;pg=1;render();} if(e.key==='End'){s=S.length-1;pg=N;render();} });
   let x0=null,y0=0; addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
   addEventListener('touchend',e=>{ if(x0===null)return; const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)) turn(dx<0?1:-1); x0=null; },{passive:true});
   mq.addEventListener('change',()=>{ if(mq.matches){ pg=S[s][0]||S[s][1]; } else { s=pg<=1?0:Math.floor(pg/2); } single=mq.matches; render(); });

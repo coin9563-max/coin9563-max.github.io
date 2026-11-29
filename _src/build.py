@@ -758,6 +758,14 @@ HOLES=card_holes()
 MARK=card_mark(); LINES=card_lines()
 
 JS = r"""
+// 프로젝트 페이지의 책 사진: 그 자리에서 책 펼쳐보기(전체화면 레이어 + iframe), Esc · × · 뒤 배경으로 닫기
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.bklk');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();
+ var o=document.createElement('div');o.className='bkov';o.innerHTML='<iframe title="책 펼쳐보기" src="'+a.getAttribute('href')+'?embed"></iframe><button aria-label="닫기">×</button>';document.body.appendChild(o);document.documentElement.classList.add('bkopen');
+ requestAnimationFrame(function(){o.classList.add('on');});var f=o.querySelector('iframe');f.addEventListener('load',function(){try{f.contentWindow.focus();}catch(_){}});
+ function close(){removeEventListener('keydown',k);removeEventListener('message',m);o.classList.remove('on');document.documentElement.classList.remove('bkopen');setTimeout(function(){o.remove();a.focus();},350);}
+ function k(ev){if(ev.key==='Escape')close();} function m(ev){if(ev.data==='bk-close')close();}
+ addEventListener('keydown',k);addEventListener('message',m);o.querySelector('button').onclick=close;});
+
 // 어디서든 About: 올리면 쌓인 명함 더미가 화면 가운데로 탁 올라오고, 누르면 맨 윗장이 떠올라 화면 가득 펼쳐진 뒤 이동
 (function(){var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,TC=matchMedia('(hover:none)').matches,S=null,busy=false;
 function el(){if(S)return S;var n=document.querySelector('header.top .name'),nm=n?n.innerHTML.replace(/^←\s*/,''):'',ly='';for(var i=34;i>=1;i--)ly+='<i class="ly" style="--z:'+i+'"></i>';
@@ -1023,6 +1031,7 @@ CSS += """
 .cvm .w{font-weight:300;letter-spacing:-.035em}
 """
 CSS += '.bklk{display:block;position:relative;color:#fff}.bklk span{position:absolute;left:12px;bottom:12px;font-size:13px;padding:6px 10px;background:#0d0c0bcc;border-radius:2px;opacity:.85;transition:opacity .2s}.bklk:hover span{opacity:1}.bklk img{transition:transform .4s}.bklk:hover img{transform:scale(1.015)}'
+CSS += '.embed .bookpg header.top{display:none}.bkov{position:fixed;inset:0;z-index:200;background:#0b0b0a;opacity:0;transition:opacity .35s}.bkov.on{opacity:1}.bkov iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.bkov button{position:absolute;top:14px;right:18px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff40;background:#0b0b0acc;color:#fff;font-size:22px;line-height:1;cursor:pointer}.bkov button:hover{background:#fff;color:#111}html.bkopen{overflow:hidden}'
 CSSV=_hl.md5(CSS.encode()).hexdigest()[:8]
 def page(title, body, root, dark=False, on='', desc='', og='og-card.jpg'):
     return f"""<!doctype html>
@@ -1252,7 +1261,7 @@ for it in PUBLISH:
 <meta name="description" content="{E(it['desc'])}"><meta property="og:title" content="{E(it['title'])}">
 <meta property="og:image" content="https://coin9563-max.github.io/book/{it['slug']}/01.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;600&amp;family=Nanum+Pen+Script&amp;display=swap"><link rel="stylesheet" href="../style.css?v={CSSV}"></head>
-<body class="dark bookpg">
+<body class="dark bookpg"><script>if(/[?&]embed/.test(location.search))document.documentElement.classList.add('embed');</script>
 <header class="top"><a class="name" href="../publish.html">← {SITE['name_ko']}<span>Publish</span></a><span class="bt">{E(it['title'])} <em>{E(it['kind'])} · {it['year']}</em>{pdfa}</span></header>
 <div class="stage"><div id="book"><div class="pg L"></div><div class="pg R"></div><i class="spine"></i></div></div>
 <div class="bctl"><button id="pv" aria-label="이전">‹</button><span id="cnt"></span><button id="nx" aria-label="다음">›</button></div>
