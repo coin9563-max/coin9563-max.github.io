@@ -1140,6 +1140,7 @@ open(f'{OUT}/publish.html', 'w').write(page(f'Publish — {SITE["name_ko"]}', bo
 # ---- Practice: 원장(Ledger)
 EXP_CATS=[('Internship & Freelance','인턴 · 프리랜서'),('Research Assistant','학부 연구조교'),('Academy & Award','아카데미 · 수상'),('Lecture','강연'),('Rendering','렌더링')]
 def exp_cat(i):
+    if i.get('cat'): return i['cat']
     r=(i.get('role') or '')+' '+(i.get('kind') or '')
     if '강연' in r: return 'Lecture'
     if '렌더링 챌린지' in r: return 'Rendering'
