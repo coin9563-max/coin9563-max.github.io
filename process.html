@@ -12,7 +12,7 @@
 <nav><a href="projects.html" class="">Projects</a><a href="publish.html" class="">Publish</a><a href="practice.html" class="">Experience</a><a href="process.html" class="on">Lab</a><a href="about.html" class="">About</a></nav></header>
 <main>
 <section class="phd"><p class="k">04 — LAB</p><h1>Lab<small>설계 판단을 작은 도구로</small></h1><p class="lead">법규, 구조, 배치처럼 설계에서 반복되는 판단을 하나씩 떼어 작은 도구로 만든다. 무엇을 따지고 어떤 식과 기준으로 판단할지는 내가 정하고, 코드는 AI와 함께 짰다. 카드는 스스로 조건을 바꿔 가며 돌아가고, 누르면 멈춰서 직접 끌고 조절할 수 있다. ↗는 큰 화면.</p></section>
-<section class="agrid"><article class="acard lab" id="lab-eave"><header><b>EAVE · SIGHT · WIND</b><span>처마와 시선 · 바람</span><a href="lab/eave.html" title="크게 열기 · 조절하기">↗</a></header><div class="app"></div></article><article class="acard lab" id="lab-office"><header><b>DAYLIGHT · HEAT</b><span>오피스 빛 · 열</span><a href="lab/office.html" title="크게 열기 · 조절하기">↗</a></header><div class="app"></div></article><article class="acard lab" id="lab-catenary"><header><b>FORM FINDING</b><span>현수선 형태 찾기</span><a href="lab/catenary.html" title="크게 열기 · 조절하기">↗</a></header><div class="app"></div></article><article class="acard lab" id="lab-northlight"><header><b>MAX LEGAL MASS</b><span>법정 최대 매스</span><a href="lab/northlight.html" title="크게 열기 · 조절하기">↗</a></header><div class="app"></div></article><article class="acard lab" id="lab-sun"><header><b>SOLAR ACCESS</b><span>동지 일조 시간</span><a href="lab/sun.html" title="크게 열기 · 조절하기">↗</a></header><div class="app"></div></article><article class="acard lab" id="lab-parking"><header><b>PARKING LAYOUT</b><span>주차 배치</span><a href="lab/parking.html" title="크게 열기 · 조절하기">↗</a></header><div class="app"></div></article><article class="acard lab" id="lab-frame"><header><b>STRUCTURAL GRID → FRAME</b><span>구조 그리드 · 골조</span><a href="lab/frame.html" title="크게 열기 · 조절하기">↗</a></header><div class="app"></div></article><article class="acard lab" id="lab-stair"><header><b>STAIR DESIGN</b><span>계단 설계</span><a href="lab/stair.html" title="크게 열기 · 조절하기">↗</a></header><div class="app"></div></article></section><script>// 실험 앱 공통: 슬라이더 패널 만들기 + 임베드(모달) 모드
+<section class="agrid"><article class="acard lab" id="lab-eave"><header><b>EAVE · SIGHT · WIND</b><span>처마와 시선 · 바람</span><a href="lab/eave.html" title="크게 열기 · 조절하기">↗</a></header><div class="app"></div></article><article class="acard lab" id="lab-office"><header><b>DAYLIGHT · HEAT</b><span>오피스 빛 · 열</span><a href="lab/office.html" title="크게 열기 · 조절하기">↗</a></header><div class="app"></div></article><article class="acard lab" id="lab-catenary"><header><b>FORM FINDING</b><span>현수선 형태 찾기</span><a href="lab/catenary.html" title="크게 열기 · 조절하기">↗</a></header><div class="app"></div></article><article class="acard lab" id="lab-northlight"><header><b>MAX LEGAL MASS</b><span>법정 최대 매스</span><a href="lab/northlight.html" title="크게 열기 · 조절하기">↗</a></header><div class="app"></div></article><article class="acard lab" id="lab-sun"><header><b>SOLAR ACCESS</b><span>동지 일조 시간</span><a href="lab/sun.html" title="크게 열기 · 조절하기">↗</a></header><div class="app"></div></article><article class="acard lab" id="lab-parking"><header><b>PARKING LAYOUT</b><span>주차 배치</span><a href="lab/parking.html" title="크게 열기 · 조절하기">↗</a></header><div class="app"></div></article><article class="acard lab" id="lab-egress"><header><b>EGRESS DISTANCE</b><span>피난 · 직통계단</span><a href="lab/egress.html" title="크게 열기 · 조절하기">↗</a></header><div class="app"></div></article><article class="acard lab" id="lab-far"><header><b>FLOOR AREA RATIO</b><span>면적표 → 용적률</span><a href="lab/far.html" title="크게 열기 · 조절하기">↗</a></header><div class="app"></div></article><article class="acard lab" id="lab-louver"><header><b>LOUVER · SUN</b><span>루버 각도 · 빛</span><a href="lab/louver.html" title="크게 열기 · 조절하기">↗</a></header><div class="app"></div></article><article class="acard lab" id="lab-frame"><header><b>STRUCTURAL GRID → FRAME</b><span>구조 그리드 · 골조</span><a href="lab/frame.html" title="크게 열기 · 조절하기">↗</a></header><div class="app"></div></article><article class="acard lab" id="lab-stair"><header><b>STAIR DESIGN</b><span>계단 설계</span><a href="lab/stair.html" title="크게 열기 · 조절하기">↗</a></header><div class="app"></div></article></section><script>// 실험 앱 공통: 슬라이더 패널 만들기 + 임베드(모달) 모드
 (function(){
   if(/[?&]embed/.test(location.search)) document.documentElement.classList.add('embed');
   window.LabUI=function(box,ctl,onChange){
@@ -1076,6 +1076,375 @@ window.LabIO=function(app,o){
       E.push({layer:'RAMP',pts:R.en.wp}); R.coresW.forEach(c=>E.push({layer:'CORE',pts:c.poly}));
       roads.forEach(i=>E.push({layer:'ROAD_EDGE',closed:false,pts:[poly[i],poly[(i+1)%poly.length]]}));return E;}});
   addEventListener('resize',draw); search(); draw();
+})();
+// LAB 10 — 피난 · 직통계단
+// 층 바닥판과 계단 · 코어를 놓으면, 0.5m 격자에서 가장 가까운 직통계단까지의 보행거리를 구한다(16방향 이웃, 장애물 우회).
+//   보행거리 한도(건축법 시행령 제34조): 30m / 주요구조부 내화 · 불연 50m / 16층 이상 공동주택 40m
+//   직통계단 2개소 대상(같은 조 제2항): 용도군 · 층 · 그 층 거실 바닥면적으로 판정
+//   두 계단 사이: 출입구 간 가장 가까운 직선거리 ≥ 평면 최대 대각선의 1/2 (스프링클러 설치 시 1/3)
+//   계단 종류(시행령 제35조): 5층 이상 · 지하 2층 이하 피난계단, 11층 이상(공동주택 16층) · 지하 3층 이하 특별피난계단
+(function(){
+  const root=document.getElementById('lab-egress'); if(!root) return;
+  const USES=[{n:'업무 · 근생 · 기타',g:4},{n:'판매 · 학원 · 숙박 · 의료',g:2},{n:'공동주택 · 오피스텔',g:3},{n:'공연장 · 집회 · 종교',g:1}];
+  const P={use:0,fl:5,tot:12,fire:1,spr:1,liv:80,ns:2};
+  let poly=[[2,2],[48,2],[48,26],[2,26]];
+  let ST=[{x:4,y:4,w:3,h:6},{x:40,y:18,w:3,h:6},{x:24,y:4,w:3,h:6}], OB=[{x:20,y:11,w:8,h:6,n:'EV · 샤프트'}];
+  const app=root.querySelector('.app');
+  app.innerHTML=`<div class="lctl"></div>
+  <div class="nlv"><div class="cv sheet"><canvas class="top"></canvas><p class="hint">계단 · 코어 드래그 = 이동 · 꼭짓점 드래그 = 바닥판 · 변 더블클릭 = 점 추가</p></div>
+  <div class="cv sheet"><canvas class="gr"></canvas><p class="hint">보행거리별 바닥 면적 누적 · 빨간 선 = 한도</p></div></div><div class="nls"></div>`;
+  const cT=app.querySelector('.top'), cG=app.querySelector('.gr'), out=app.querySelector('.nls');
+  const refresh=LabUI(app.querySelector('.lctl'),[
+    {g:'건물',k:'용도',opts:USES.map(u=>u.n),get:()=>P.use,set:v=>P.use=v},
+    {g:'건물',k:'검토 층',min:-3,max:40,step:1,get:()=>P.fl,set:v=>P.fl=v||1,fmt:v=>v<0?'B'+(-v):v+'F'},
+    {g:'건물',k:'지상 층수',min:1,max:40,step:1,get:()=>P.tot,set:v=>P.tot=v},
+    {g:'건물',k:'거실 비율 %',min:30,max:100,step:5,get:()=>P.liv,set:v=>P.liv=v},
+    {g:'구조 · 설비',k:'내화 · 불연',opts:['아니오','예'],get:()=>P.fire,set:v=>P.fire=v},
+    {g:'구조 · 설비',k:'스프링클러',opts:['없음','설치'],get:()=>P.spr,set:v=>P.spr=v},
+    {g:'계단',k:'직통계단 수',min:1,max:3,step:1,get:()=>P.ns,set:v=>P.ns=v},
+  ],()=>{calc();draw();});
+
+  const area=p=>Math.abs(p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-b[0]*a[1];},0))/2;
+  function inside(x,y,p){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[a,b]=p[i],[d,e]=p[j];if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c;}return c;}
+  const segD=(x,y,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy);};
+  const inR=(x,y,r)=>x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h;
+  const rectD=(a,b)=>{const dx=Math.max(0,a.x-(b.x+b.w),b.x-(a.x+a.w)),dy=Math.max(0,a.y-(b.y+b.h),b.y-(a.y+a.h));return Math.hypot(dx,dy);};
+  const stairs=()=>ST.slice(0,P.ns);
+  function limit(){const U=USES[P.use];if(!P.fire)return {L:30,why:'기본'};if(U.g===3&&P.tot>=16)return {L:40,why:'16층 이상 공동주택 · 내화'};return {L:50,why:'주요구조부 내화 · 불연'};}
+  function need2(liv){const U=USES[P.use],f=P.fl;
+    if(f<0) return liv>=200?'지하층 거실 200㎡ 이상':'';
+    if(U.g===1) return liv>=200?'관람 · 집회실 200㎡ 이상':'';
+    if(U.g===2) return f>=2&&liv>=200?'2층 이상 · 거실 200㎡ 이상':'';
+    if(U.g===3) return liv>=300?'거실 300㎡ 이상':'';
+    return f>=3&&liv>=400?'3층 이상 · 거실 400㎡ 이상':'';}
+  function stairType(){const ap=USES[P.use].g===3,top=P.tot,f=P.fl;
+    if(f<=-3||top>=(ap?16:11))return '특별피난계단'; if(f<=-2||top>=5)return '피난계단'; return '직통계단';}
+
+  // ---------- 보행거리 (16방향 다익스트라)
+  const h=.5; let G=null;
+  function calc(){
+    const xs=poly.map(p=>p[0]),ys=poly.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),nx=Math.ceil((Math.max(...xs)-x0)/h),ny=Math.ceil((Math.max(...ys)-y0)/h);
+    const N=nx*ny, free=new Uint8Array(N), dist=new Float64Array(N).fill(Infinity), prev=new Int32Array(N).fill(-1), S=stairs();
+    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=x0+(i+.5)*h,y=y0+(j+.5)*h;
+      if(inside(x,y,poly)&&!OB.some(o=>inR(x,y,o)))free[j*nx+i]=1;}
+    const heap=[]; const push=(d,k)=>{heap.push([d,k]);let i=heap.length-1;while(i>0){const p=(i-1)>>1;if(heap[p][0]<=heap[i][0])break;[heap[p],heap[i]]=[heap[i],heap[p]];i=p;}};
+    const pop=()=>{const t=heap[0],l=heap.pop();if(heap.length){heap[0]=l;let i=0;while(true){const a=2*i+1,b=a+1;let m=i;if(a<heap.length&&heap[a][0]<heap[m][0])m=a;if(b<heap.length&&heap[b][0]<heap[m][0])m=b;if(m===i)break;[heap[m],heap[i]]=[heap[i],heap[m]];i=m;}}return t;};
+    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=j*nx+i;if(!free[k])continue;const x=x0+(i+.5)*h,y=y0+(j+.5)*h;if(S.some(s=>inR(x,y,s))){dist[k]=0;push(0,k);}}
+    const NB=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1],[2,1],[2,-1],[-2,1],[-2,-1],[1,2],[1,-2],[-1,2],[-1,-2]];
+    while(heap.length){const [d,k]=pop();if(d>dist[k])continue;const i=k%nx,j=(k/nx)|0;
+      for(const [di,dj] of NB){const a=i+di,b=j+dj;if(a<0||b<0||a>=nx||b>=ny)continue;const q=b*nx+a;if(!free[q])continue;
+        if(Math.abs(di)+Math.abs(dj)>=2){ // 대각 · 나이트 이동은 지나는 칸이 비어 있어야
+          if(Math.abs(di)===1&&Math.abs(dj)===1){if(!free[j*nx+a]||!free[b*nx+i])continue;}
+          else{const mi=i+Math.sign(di)*(Math.abs(di)>1?1:0),mj=j+Math.sign(dj)*(Math.abs(dj)>1?1:0);if(!free[mj*nx+mi]||!free[j*nx+a]||!free[b*nx+i])continue;}}
+        const nd=d+Math.hypot(di,dj)*h;if(nd<dist[q]-1e-6){dist[q]=nd;prev[q]=k;push(nd,q);}}}
+    let mx=0,mk=-1,cells=0,over=0,unreach=0; const {L}=limit();
+    for(let k=0;k<N;k++){if(!free[k])continue;const i=k%nx,j=(k/nx)|0,x=x0+(i+.5)*h,y=y0+(j+.5)*h;if(S.some(s=>inR(x,y,s)))continue;cells++;
+      if(!isFinite(dist[k])){unreach++;continue;} if(dist[k]>mx){mx=dist[k];mk=k;} if(dist[k]>L)over++;}
+    const path=[];for(let k=mk;k>=0;k=prev[k])path.push([x0+(k%nx+.5)*h,y0+(((k/nx)|0)+.5)*h]);
+    // 두 계단 이격
+    let dia=0;poly.forEach(a=>poly.forEach(b=>{dia=Math.max(dia,Math.hypot(a[0]-b[0],a[1]-b[1]));}));
+    let sep=Infinity;S.forEach((a,i)=>S.forEach((b,j)=>{if(j>i)sep=Math.min(sep,rectD(a,b));}));
+    const fl=area(poly), core=OB.reduce((s,o)=>s+o.w*o.h,0)+S.reduce((s,o)=>s+o.w*o.h,0), liv=Math.max(0,(fl-core)*P.liv/100);
+    G={x0,y0,nx,ny,dist,free,mx,path,cells,over,unreach,dia,sep,fl,liv,L};
+  }
+  // ---------- 그리기
+  let T=null;
+  function drawTop(){
+    const [g,W,H]=LD.fit(cT), xs=poly.map(p=>p[0]),ys=poly.map(p=>p[1]),x0=Math.min(...xs)-3,y0=Math.min(...ys)-3,w=Math.max(...xs)-x0+3,hh=Math.max(...ys)-y0+3;
+    const k=Math.min(W/w,(H-40)/hh); T={k,ox:(W-w*k)/2-x0*k,oy:(H-40-hh*k)/2-y0*k+14}; const M=p=>[T.ox+p[0]*k,T.oy+p[1]*k];
+    const L=G.L;
+    for(let j=0;j<G.ny;j++)for(let i=0;i<G.nx;i++){const q=j*G.nx+i;if(!G.free[q])continue;const d=G.dist[q];let c;
+      if(!isFinite(d))c='rgba(255,107,74,.65)';else{const r=d/L;c=r>1?`rgba(255,107,74,${.35+Math.min(.4,(r-1)*2)})`:`rgba(${Math.round(80+150*r)},${Math.round(170+40*(1-r))},${Math.round(120-60*r)},${.12+.28*r})`;}
+      g.fillStyle=c;const p=M([G.x0+i*h,G.y0+j*h]);g.fillRect(p[0],p[1],h*k+.4,h*k+.4);}
+    // 등거리선 10m
+    g.fillStyle=LD.DIM;g.font='9px '+LD.MONO;
+    for(let j=1;j<G.ny-1;j+=1)for(let i=1;i<G.nx-1;i++){const q=j*G.nx+i,d=G.dist[q];if(!isFinite(d))continue;const r=G.dist[q+1];if(isFinite(r)&&Math.floor(d/10)!==Math.floor(r/10)){const p=M([G.x0+(i+1)*h,G.y0+j*h]);g.fillStyle='rgba(230,227,218,.55)';g.fillRect(p[0]-.5,p[1],1,h*k);}
+      const b=G.dist[q+G.nx];if(isFinite(b)&&Math.floor(d/10)!==Math.floor(b/10)){const p=M([G.x0+i*h,G.y0+(j+1)*h]);g.fillStyle='rgba(230,227,218,.55)';g.fillRect(p[0],p[1]-.5,h*k,1);}}
+    LD.path(g,poly.map(M));g.strokeStyle=LD.INK;g.lineWidth=1.6;g.stroke();
+    OB.forEach(o=>{const q=[[o.x,o.y],[o.x+o.w,o.y],[o.x+o.w,o.y+o.h],[o.x,o.y+o.h]].map(M);LD.path(g,q);g.fillStyle='#2a2a26';g.fill();g.strokeStyle=LD.DIM;g.lineWidth=1;g.stroke();
+      g.beginPath();g.moveTo(q[0][0],q[0][1]);g.lineTo(q[2][0],q[2][1]);g.moveTo(q[1][0],q[1][1]);g.lineTo(q[3][0],q[3][1]);g.stroke();LD.text(g,o.n,(q[0][0]+q[2][0])/2,q[2][1]+12,{a:'center'});});
+    stairs().forEach((s,i)=>{const q=[[s.x,s.y],[s.x+s.w,s.y],[s.x+s.w,s.y+s.h],[s.x,s.y+s.h]].map(M);LD.path(g,q);g.fillStyle=LD.BG;g.fill();g.strokeStyle=LD.BLUE;g.lineWidth=1.6;g.stroke();
+      g.lineWidth=.6;const n=Math.round(s.h/.28/2);for(let t=1;t<n;t++){const y=q[0][1]+(q[3][1]-q[0][1])*t/n;g.beginPath();g.moveTo(q[0][0],y);g.lineTo(q[1][0],y);g.stroke();}
+      LD.text(g,'S'+(i+1),(q[0][0]+q[1][0])/2,q[0][1]-4,{a:'center',c:LD.BLUE,w:600});});
+    // 가장 먼 점까지 경로
+    if(G.path.length>1){LD.path(g,G.path.map(M),false);g.strokeStyle=G.mx>L?LD.RED:LD.INK;g.lineWidth=1.4;g.setLineDash([5,3]);g.stroke();g.setLineDash([]);
+      const p=M(G.path[0]);g.beginPath();g.arc(p[0],p[1],4,0,7);g.fillStyle=G.mx>L?LD.RED:LD.INK;g.fill();LD.text(g,G.mx.toFixed(1)+'m',p[0]+7,p[1]-6,{c:G.mx>L?LD.RED:LD.INK,size:11,w:600});}
+    // 두 계단 이격
+    const S=stairs(); if(S.length>=2){let bi=0,bj=1,bd=1e9;S.forEach((a,i)=>S.forEach((b,j)=>{if(j>i){const d=rectD(a,b);if(d<bd){bd=d;bi=i;bj=j;}}}));
+      const a=S[bi],b=S[bj],ca=M([a.x+a.w/2,a.y+a.h/2]),cb=M([b.x+b.w/2,b.y+b.h/2]),need=G.dia*(P.spr?1/3:1/2);
+      g.strokeStyle=G.sep>=need?'rgba(77,163,255,.7)':LD.RED;g.lineWidth=.8;g.setLineDash([2,3]);g.beginPath();g.moveTo(ca[0],ca[1]);g.lineTo(cb[0],cb[1]);g.stroke();g.setLineDash([]);}
+    poly.forEach(p=>{g.beginPath();g.arc(T.ox+p[0]*k,T.oy+p[1]*k,5,0,7);g.fillStyle=LD.BG;g.fill();g.strokeStyle=LD.BLUE;g.lineWidth=2;g.stroke();});
+    LD.text(g,`${P.fl<0?'B'+(-P.fl):P.fl+'F'} · 최대 보행거리 ${G.mx.toFixed(1)}m / 한도 ${L}m`,12,18,{c:G.mx>L?LD.RED:LD.INK,size:11});
+    LD.text(g,'초록 → 노랑 = 한도에 가까움 · 빨강 = 초과 · 흰 선 = 10m 간격',12,H-8);
+  }
+  function drawGraph(){
+    const [g,W,H]=LD.fit(cG), L=G.L, mx=Math.max(L*1.3,G.mx*1.05), l=44,r=14,t=34,b=30;
+    const X=v=>l+(W-l-r)*v/mx, Y=v=>H-b-(H-t-b)*v;
+    g.strokeStyle=LD.FAINT;g.lineWidth=.6;for(let i=0;i<=4;i++){const y=Y(i/4);g.beginPath();g.moveTo(l,y);g.lineTo(W-r,y);g.stroke();LD.text(g,i*25+'%',l-6,y+3,{a:'right'});}
+    for(let v=0;v<=mx;v+=10){LD.text(g,v+'m',X(v),H-b+14,{a:'center'});}
+    const ds=[];for(let q=0;q<G.dist.length;q++)if(G.free[q]&&isFinite(G.dist[q])&&G.dist[q]>0)ds.push(G.dist[q]);ds.sort((a,b)=>a-b);
+    g.beginPath();ds.forEach((d,i)=>{const p=[X(d),Y((i+1)/ds.length)];i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);});g.strokeStyle=LD.INK;g.lineWidth=1.4;g.stroke();
+    g.lineTo(X(ds[ds.length-1]||0),Y(0));g.lineTo(X(0),Y(0));g.closePath();g.fillStyle='rgba(230,227,218,.06)';g.fill();
+    g.strokeStyle=LD.RED;g.lineWidth=1;g.beginPath();g.moveTo(X(L),t);g.lineTo(X(L),H-b);g.stroke();LD.text(g,`한도 ${L}m`,X(L)+4,t+10,{c:LD.RED});
+    const share=G.cells?G.over/G.cells*100:0;
+    LD.text(g,`한도 초과 바닥 ${share.toFixed(1)}% · 중앙값 ${(ds[ds.length>>1]||0).toFixed(1)}m`,12,18,{c:LD.INK,size:11});
+  }
+  function stats(){
+    const L=limit(), n2=need2(G.liv), S=stairs(), need=G.dia*(P.spr?1/3:1/2), sepOK=S.length<2||G.sep>=need, distOK=G.mx<=L.L&&!G.unreach;
+    LD.stats(out,[
+      ['최대 보행거리',`${G.mx.toFixed(1)} m ${G.mx<=L.L?'≤':'>'} ${L.L} m`+(G.unreach?' · 닿지 않는 곳 있음':''),distOK?'':'ng'],['한도 근거',L.why],
+      ['거실 바닥면적',`${Math.round(G.liv)} ㎡ (바닥 ${Math.round(G.fl)} ㎡)`],['직통계단 2개소',n2?`대상 · ${n2}`+(S.length<2?' → 부족':''):'대상 아님',n2&&S.length<2?'ng':''],
+      ['두 계단 이격',S.length<2?'—':`${G.sep.toFixed(1)} m / 필요 ${need.toFixed(1)} m (대각선 ${G.dia.toFixed(1)}의 ${P.spr?'1/3':'1/2'})`,sepOK?'':'ng'],
+      ['계단 종류',stairType()],['닿지 않는 바닥',G.unreach?Math.round(G.unreach*h*h)+' ㎡':'없음',G.unreach?'ng':''],['한도 초과 바닥',Math.round(G.over*h*h)+' ㎡',G.over?'ng':''],
+    ],[0,3],'보행거리는 0.5m 격자에서 코어 · 샤프트를 돌아가는 최단 경로(16방향)로, 실이 칸막이된 실제 평면에서는 더 길어진다. 한도는 건축법 시행령 제34조(30m, 주요구조부 내화 · 불연 50m, 16층 이상 공동주택 40m), 2개소 대상은 같은 조 제2항을 용도군별로 단순화했다. 두 계단은 출입구 사이 가장 가까운 거리가 평면 최대 대각선의 1/2(스프링클러 설치 시 1/3) 이상이어야 하며, 여기서는 계단실 사이 거리로 본다. 계단 종류는 시행령 제35조.');
+  }
+  function draw(){drawTop();drawGraph();stats();}
+
+  // ---------- 조작
+  const W2=e=>{const r=cT.getBoundingClientRect();return [(e.clientX-r.left-T.ox)/T.k,(e.clientY-r.top-T.oy)/T.k];};
+  let drag=null;
+  cT.addEventListener('pointerdown',e=>{const [x,y]=W2(e);const vi=poly.findIndex(p=>Math.hypot(p[0]-x,p[1]-y)*T.k<12);
+    if(vi>=0)drag={t:'v',i:vi};else{const si=stairs().findIndex(s=>inR(x,y,s));if(si>=0)drag={t:'s',o:ST[si],dx:x-ST[si].x,dy:y-ST[si].y};
+      else{const oi=OB.findIndex(o=>inR(x,y,o));if(oi>=0)drag={t:'s',o:OB[oi],dx:x-OB[oi].x,dy:y-OB[oi].y};}}
+    if(drag)cT.setPointerCapture(e.pointerId);});
+  cT.addEventListener('pointermove',e=>{if(!drag)return;const [x,y]=W2(e);
+    if(drag.t==='v')poly[drag.i]=[Math.round(x*2)/2,Math.round(y*2)/2];else{drag.o.x=Math.round((x-drag.dx)*2)/2;drag.o.y=Math.round((y-drag.dy)*2)/2;}calc();draw();});
+  cT.addEventListener('pointerup',()=>drag=null);
+  cT.addEventListener('dblclick',e=>{const [x,y]=W2(e);const vi=poly.findIndex(p=>Math.hypot(p[0]-x,p[1]-y)*T.k<12);
+    if(vi>=0){if(poly.length>3)poly.splice(vi,1);}else{let bi=-1,bd=1e9;poly.forEach((a,i)=>{const d=segD(x,y,a,poly[(i+1)%poly.length]);if(d<bd){bd=d;bi=i;}});if(bd*T.k<14)poly.splice(bi+1,0,[Math.round(x*2)/2,Math.round(y*2)/2]);}calc();draw();});
+  // 자동 시연: 두 번째 계단이 평면을 돌아다닌다
+  app.demo={step:t=>{const s=ST[1];s.x=Math.round((25+18*Math.cos(t*.35))*2)/2;s.y=Math.round((13+8*Math.sin(t*.35))*2)/2;P.fire=Math.floor(t/9)%2?0:1;calc();draw();},stop:()=>refresh()};
+  LabIO(app,{name:'egress',poly:{get:()=>poly,set:v=>poly=v},state:()=>({P,poly,ST,OB}),load:o=>{Object.assign(P,o.P||{});if(o.poly)poly=o.poly;if(o.ST)ST=o.ST;if(o.OB)OB=o.OB;refresh();},redraw:()=>{calc();draw();},
+    dxf:()=>{const E=[{layer:'FLOOR',pts:poly}],R=o=>[[o.x,o.y],[o.x+o.w,o.y],[o.x+o.w,o.y+o.h],[o.x,o.y+o.h]];stairs().forEach(s=>E.push({layer:'STAIR',pts:R(s)}));OB.forEach(o=>E.push({layer:'CORE',pts:R(o)}));
+      if(G.path.length>1)E.push({layer:'WORST_PATH',closed:false,pts:G.path});return E;}});
+  addEventListener('resize',draw); calc(); draw();
+})();
+// LAB 11 — 면적표 → 용적률 산정
+// 층별 바닥면적을 쌓고, 바닥면적 산정에서 빠지는 것(필로티 · 발코니 1.5m · 계단탑 · 공동주택 지상 기계실 등)과
+// 용적률 산정에서 빠지는 것(지하층 · 지상 부속 주차)을 걸러 실제 용적률과 남은 연면적을 낸다 (건축법 시행령 제119조).
+(function(){
+  const root=document.getElementById('lab-far'); if(!root) return;
+  const P={use:0,site:1200,far:250,bcr:60,bn:2,bA:1000,g1:520,pil:60,F:6,typ:420,gp:0,balD:1.5,balL:36,mech:0,roof:50};
+  const app=root.querySelector('.app');
+  app.innerHTML=`<div class="lctl"></div>
+  <div class="nlv"><div class="cv sheet"><canvas class="sec"></canvas><p class="hint">층별 바닥면적 · 빗금 = 산정에서 빠지는 부분</p></div>
+  <div class="cv sheet"><canvas class="wf"></canvas><p class="hint">총 바닥면적 → 빠지는 면적 → 용적률 산정 연면적</p></div></div><div class="nls"></div>`;
+  const cS=app.querySelector('.sec'), cW=app.querySelector('.wf'), out=app.querySelector('.nls');
+  const refresh=LabUI(app.querySelector('.lctl'),[
+    {g:'대지',k:'용도',opts:['공동주택','업무 · 근생'],get:()=>P.use,set:v=>P.use=v},
+    {g:'대지',k:'대지면적 ㎡',min:300,max:5000,step:10,get:()=>P.site,set:v=>P.site=v},
+    {g:'대지',k:'용적률 %',min:100,max:1000,step:10,get:()=>P.far,set:v=>P.far=v},
+    {g:'대지',k:'건폐율 %',min:20,max:80,step:5,get:()=>P.bcr,set:v=>P.bcr=v},
+    {g:'지하',k:'지하 층수',min:0,max:6,step:1,get:()=>P.bn,set:v=>P.bn=v},
+    {g:'지하',k:'지하층 면적 ㎡',min:100,max:5000,step:10,get:()=>P.bA,set:v=>P.bA=v},
+    {g:'지상',k:'1층 면적 ㎡',min:100,max:3000,step:10,get:()=>P.g1,set:v=>P.g1=v},
+    {g:'지상',k:'1층 필로티 %',min:0,max:100,step:5,get:()=>P.pil,set:v=>P.pil=v},
+    {g:'지상',k:'2층 이상 층수',min:1,max:40,step:1,get:()=>P.F,set:v=>P.F=v},
+    {g:'지상',k:'기준층 면적 ㎡',min:100,max:3000,step:10,get:()=>P.typ,set:v=>P.typ=v},
+    {g:'지상',k:'지상 주차층',min:0,max:6,step:1,get:()=>P.gp,set:v=>P.gp=v},
+    {g:'지상',k:'옥탑 면적 ㎡',min:0,max:300,step:5,get:()=>P.roof,set:v=>P.roof=v},
+    {g:'공동주택',k:'발코니 깊이 m',min:0,max:2.5,step:.1,get:()=>P.balD,set:v=>P.balD=v},
+    {g:'공동주택',k:'층당 발코니 길이 m',min:0,max:120,step:2,get:()=>P.balL,set:v=>P.balL=v},
+    {g:'공동주택',k:'지상 기계 · 전기실 ㎡',min:0,max:300,step:5,get:()=>P.mech,set:v=>P.mech=v},
+  ],()=>{calc();draw();});
+
+  let R=null;
+  function calc(){
+    const apt=P.use===0, floors=[];
+    for(let i=P.bn;i>=1;i--) floors.push({n:'B'+i,A:P.bA,parts:[{k:'지하층',a:P.bA,t:'far'}]});
+    // 1층: 필로티(주차 · 통행 · 공동주택)는 바닥면적에서 제외
+    const pa=P.g1*P.pil/100, m1=apt?Math.min(P.mech,P.g1-pa):0;
+    floors.push({n:'1F',A:P.g1,parts:[{k:'필로티',a:pa,t:'floor'},{k:'기계 · 전기실',a:m1,t:'floor'}]});
+    for(let i=2;i<=P.F+1;i++){const park=i-1<=P.gp, bal=apt&&!park?P.balL*Math.min(P.balD,1.5):0, balOver=apt&&!park?P.balL*Math.max(0,P.balD-1.5):0;
+      floors.push({n:i+'F',A:P.typ+balOver,parts:park?[{k:'지상 주차',a:P.typ,t:'far'}]:[{k:'발코니 1.5m',a:bal,t:'floor',out:true}],balOver});}
+    const foot=Math.max(P.g1,P.typ), roofFree=P.roof<=foot/8;
+    floors.push({n:'옥탑',A:P.roof,roof:true,parts:[{k:roofFree?'계단 · 승강기탑':'옥탑 (1/8 초과)',a:roofFree?P.roof:0,t:'floor'}]});
+    let total=0,exFloor=0,exFar=0; const by={};
+    floors.forEach(f=>{const inF=f.parts.filter(p=>p.t==='floor').reduce((s,p)=>s+p.a,0);
+      const gross=f.A+f.parts.filter(p=>p.out).reduce((s,p)=>s+p.a,0), fa=gross-inF; total+=fa; exFloor+=inF;
+      f.parts.forEach(p=>{by[p.k]=(by[p.k]||0)+p.a;if(p.t==='far')exFar+=p.a;});
+      f.floorA=fa;});
+    const farA=total-exFar, legal=P.site*P.far/100, farPct=farA/P.site*100, rem=legal-farA, bcrA=foot, bcrPct=bcrA/P.site*100;
+    const addF=rem>0?Math.floor(rem/P.typ):-Math.ceil(-rem/P.typ);
+    const storeys=P.F+1+(roofFree?0:1);
+    R={floors,total,exFloor,exFar,farA,legal,farPct,rem,bcrA,bcrPct,addF,by,roofFree,storeys,foot};
+  }
+  function drawSec(){
+    const [g,W,H]=LD.fit(cS), fl=R.floors, n=fl.length, mxA=Math.max(...fl.map(f=>f.A+(f.parts.find(p=>p.out)?f.parts.find(p=>p.out).a:0)),1);
+    const t=30,b=28, rh=Math.min(26,(H-t-b)/n), sc=(W*.5)/mxA;
+    const gl=t+(fl.filter(f=>!f.n.startsWith('B')).length)*rh; // 지면선 y
+    fl.slice().reverse().forEach((f,i)=>{ // 위에서부터
+      const y=t+i*rh, w=f.A*sc, x=46;
+      let off=0,lo=0; g.strokeStyle=LD.INK;g.lineWidth=.8;
+      g.fillStyle=f.n.startsWith('B')?'rgba(77,163,255,.10)':'rgba(230,227,218,.10)';g.fillRect(x,y+2,w,rh-4);g.strokeRect(x,y+2,w,rh-4);
+      f.parts.forEach(p=>{if(!p.a)return;const pw=p.a*sc;let px;
+        if(p.out){px=x+w;off=pw;}else{px=x+lo;lo+=pw;} // 발코니는 바깥에 붙인다
+        g.save();g.beginPath();g.rect(px,y+2,pw,rh-4);g.clip();g.fillStyle=p.t==='far'?'rgba(77,163,255,.18)':'rgba(255,107,74,.14)';g.fillRect(px,y+2,pw,rh-4);
+        g.strokeStyle=p.t==='far'?'rgba(77,163,255,.7)':'rgba(255,107,74,.7)';g.lineWidth=.6;for(let s=-rh;s<pw;s+=5){g.beginPath();g.moveTo(px+s,y+rh);g.lineTo(px+s+rh,y);g.stroke();}g.restore();
+        g.strokeStyle=p.t==='far'?LD.BLUE:LD.RED;g.lineWidth=.8;g.strokeRect(px,y+2,pw,rh-4);});
+      LD.text(g,f.n,x-8,y+rh/2+3,{a:'right',c:LD.INK});
+      const lab=f.parts.filter(p=>p.a).map(p=>p.k).join(' · ');
+      LD.text(g,Math.round(f.A)+'㎡'+(lab?'  '+lab:''),x+w+off+6,y+rh/2+3,{c:LD.DIM,size:9});});
+    g.strokeStyle=LD.DIM;g.lineWidth=1.2;g.beginPath();g.moveTo(20,gl);g.lineTo(W-20,gl);g.stroke();LD.text(g,'GL',22,gl-4);
+    LD.text(g,`지상 ${R.storeys}층 · 지하 ${P.bn}층 · 건축면적 ${Math.round(R.foot)}㎡`,12,18,{c:LD.INK,size:11});
+    LD.text(g,'▨ 바닥면적 제외   ▨ 용적률 산정 제외',12,H-8); g.fillStyle=LD.RED;g.fillRect(12,H-16,7,7);g.fillStyle=LD.BLUE;g.fillRect(106,H-16,7,7);
+  }
+  function drawWf(){
+    const [g,W,H]=LD.fit(cW), bars=[]; let run=R.total+R.exFloor;
+    bars.push({n:'총 바닥면적',a:run,k:'tot',y0:0,y1:run});
+    Object.entries(R.by).forEach(([k,a])=>{if(!a||k==='지하층'||k==='지상 주차')return;bars.push({n:k,a:-a,k:'floor',y0:run,y1:run-a});run-=a;});
+    bars.push({n:'연면적',a:R.total,k:'sum',y0:0,y1:R.total}); run=R.total;
+    ['지하층','지상 주차'].forEach(k=>{const a=R.by[k];if(!a)return;bars.push({n:k,a:-a,k:'far',y0:run,y1:run-a});run-=a;});
+    bars.push({n:'용적률 산정',a:R.farA,k:'res',y0:0,y1:R.farA});
+    const mx=Math.max(R.total+R.exFloor,R.legal)*1.08, l=50,r=14,t=34,b=58, bw=(W-l-r)/bars.length, Y=v=>H-b-(H-t-b)*v/mx;
+    g.strokeStyle=LD.FAINT;g.lineWidth=.6;for(let i=0;i<=4;i++){const v=mx*i/4,y=Y(v);g.beginPath();g.moveTo(l,y);g.lineTo(W-r,y);g.stroke();LD.text(g,Math.round(v/100)*100+'',l-6,y+3,{a:'right'});}
+    bars.forEach((B,i)=>{const x=l+i*bw+4,w=bw-8,ya=Y(Math.max(B.y0,B.y1)),yb=Y(Math.min(B.y0,B.y1));
+      g.fillStyle=B.k==='tot'||B.k==='sum'?'#55554e':B.k==='res'?(R.rem>=0?LD.GREEN:LD.RED):B.k==='far'?'rgba(77,163,255,.55)':'rgba(255,107,74,.55)';g.fillRect(x,ya,w,Math.max(1,yb-ya));
+      g.save();g.translate(x+w/2,H-b+8);g.rotate(-.5);LD.text(g,B.n,0,0,{a:'right',size:9});g.restore();
+      LD.text(g,(B.a<0?'−':'')+Math.round(Math.abs(B.a)),x+w/2,ya-4,{a:'center',size:9,c:LD.INK});});
+    g.strokeStyle=LD.RED;g.setLineDash([5,4]);g.lineWidth=1;g.beginPath();g.moveTo(l,Y(R.legal));g.lineTo(W-r,Y(R.legal));g.stroke();g.setLineDash([]);
+    LD.text(g,`법정 연면적 ${Math.round(R.legal)}㎡ (${P.far}%)`,W-r,Y(R.legal)-5,{a:'right',c:LD.RED});
+    LD.text(g,`용적률 ${R.farPct.toFixed(1)}% / ${P.far}% · ${R.rem>=0?'남은 '+Math.round(R.rem)+'㎡':'초과 '+Math.round(-R.rem)+'㎡'}`,12,18,{c:R.rem>=0?LD.INK:LD.RED,size:11});
+  }
+  function stats(){
+    const ok=R.rem>=0, bok=R.bcrPct<=P.bcr;
+    LD.stats(out,[
+      ['연면적 (바닥면적 합)',Math.round(R.total).toLocaleString()+' ㎡'],['용적률 산정 연면적',Math.round(R.farA).toLocaleString()+' ㎡'],
+      ['용적률',`${R.farPct.toFixed(1)}% / ${P.far}%`,ok?'':'ng'],[ok?'남은 연면적':'초과 연면적',`${Math.round(Math.abs(R.rem)).toLocaleString()} ㎡ · 기준층 ${ok?R.addF+'개 층 더':(-R.addF)+'개 층 줄여야'}`,ok?'':'ng'],
+      ['건폐율 (최대 층 기준)',`${R.bcrPct.toFixed(1)}% / ${P.bcr}%`,bok?'':'ng'],['바닥면적 제외',Math.round(R.exFloor).toLocaleString()+' ㎡'],
+      ['용적률 산정 제외',Math.round(R.exFar).toLocaleString()+' ㎡'],['옥탑',R.roofFree?'건축면적 1/8 이하 · 층수 · 바닥면적 제외':'1/8 초과 · 한 층으로 산입',R.roofFree?'':'ng'],
+    ],[1,2],'바닥면적 제외(건축법 시행령 제119조 제1항 제3호): 1층 필로티(주차 · 통행 · 공동주택), 노대(발코니)는 외벽에서 1.5m까지, 승강기탑 · 계단탑, 공동주택 지상 기계실 · 전기실 등. 용적률 산정 제외(같은 항 제4호): 지하층, 지상층의 부속 주차장, 피난안전구역 등. 옥탑은 수평투영면적이 건축면적의 1/8 이하일 때 층수에서 빠진다. 건폐율은 가장 큰 층 면적을 건축면적으로 본 근사이며, 조례별 완화 · 인센티브는 넣지 않았다.');
+  }
+  function draw(){drawSec();drawWf();stats();}
+  app.demo={step:t=>{P.pil=Math.round((50+50*Math.sin(t*.4))/5)*5;P.F=Math.round(8+3*Math.sin(t*.23));P.balD=Math.round((1.4+.6*Math.sin(t*.31))*10)/10;P.gp=Math.floor(t/7)%2;calc();draw();},stop:()=>refresh()};
+  LabIO(app,{name:'far-table',state:()=>({P}),load:o=>{Object.assign(P,o.P||{});refresh();},redraw:()=>{calc();draw();}});
+  addEventListener('resize',draw); calc(); draw();
+})();
+// LAB 12 — 루버 각도 · 빛
+// 입면 방위 · 날짜 · 시각으로 태양 위치를 구하고, 루버(수평 날개 · 수직 핀) 단면에 햇빛을 쏘아 몇 %가 통과하는지 계산한다.
+// 같은 각도로 1년(매월 21일, 15분 간격)을 돌려 여름에 막고 겨울에 들이는 정도, 정면 조망 개방도, 가장 나은 고정 각도를 찾는다.
+(function(){
+  const root=document.getElementById('lab-louver'); if(!root) return;
+  const P={type:0,beta:20,s:.4,d:.3,fa:180,lat:37.5,mon:12,t:13,rd:7,hh:3.0};
+  const DIRS=[['남',180],['남동',135],['남서',225],['동',90],['서',270],['북',0]];
+  const app=root.querySelector('.app');
+  app.innerHTML=`<div class="lctl"></div>
+  <div class="nlv"><div class="cv sheet"><canvas class="sec"></canvas><p class="hint">단면(수평 루버) / 평면(수직 핀) · 노란 선 = 통과한 햇빛 · 날개를 위아래로 끌면 각도</p></div>
+  <div class="cv sheet"><canvas class="hm"></canvas><p class="hint">월 × 시각별 들어오는 직달일사 (루버 없을 때 대비) · 칸을 누르면 그 날짜 · 시각으로</p></div></div><div class="nls"></div>`;
+  const cS=app.querySelector('.sec'), cH=app.querySelector('.hm'), out=app.querySelector('.nls');
+  const hm=v=>{const h=Math.floor(v),m=Math.round((v-h)*60);return h+':'+String(m).padStart(2,'0');};
+  const refresh=LabUI(app.querySelector('.lctl'),[
+    {g:'루버',k:'형식',opts:['수평 루버','수직 핀'],get:()=>P.type,set:v=>{P.type=v;}},
+    {g:'루버',k:'각도 °',min:-60,max:75,step:1,get:()=>P.beta,set:v=>P.beta=v},
+    {g:'루버',k:'간격 m',min:.1,max:1,step:.05,get:()=>P.s,set:v=>P.s=v},
+    {g:'루버',k:'날개 깊이 m',min:.05,max:.8,step:.05,get:()=>P.d,set:v=>P.d=v},
+    {g:'입면',k:'방위',opts:DIRS.map(d=>d[0]+' '+d[1]+'°'),get:()=>DIRS.findIndex(d=>d[1]===P.fa),set:v=>P.fa=DIRS[v][1]},
+    {g:'입면',k:'실 깊이 m',min:3,max:15,step:.5,get:()=>P.rd,set:v=>P.rd=v},
+    {g:'시점',k:'월',min:1,max:12,step:1,get:()=>P.mon,set:v=>P.mon=v},
+    {g:'시점',k:'시각',min:5,max:20,step:.25,get:()=>P.t,set:v=>P.t=v,fmt:hm},
+  ],()=>{year();draw();});
+
+  // ---------- 태양 (진태양시)
+  const rad=Math.PI/180;
+  function sun(mon,t){const n=[21,52,80,111,141,172,202,233,264,294,325,355][mon-1],d=23.45*Math.sin(2*Math.PI*(284+n)/365)*rad,f=P.lat*rad,w=(t-12)*15*rad;
+    const sh=Math.sin(f)*Math.sin(d)+Math.cos(f)*Math.cos(d)*Math.cos(w),h=Math.asin(sh);
+    let A=Math.acos(Math.max(-1,Math.min(1,(Math.sin(d)-sh*Math.sin(f))/(Math.cos(h)*Math.cos(f)))))/rad; if(w>0)A=360-A; // 북 기준 시계방향
+    let g=A-P.fa; g=((g+540)%360)-180; // 입면 법선 기준 수평각
+    const on=h>0&&Math.abs(g)<90, cosi=on?Math.cos(h)*Math.cos(g*rad):0;
+    const prof=on?Math.atan(Math.tan(h)/Math.cos(g*rad))/rad:0; // 단면 투영 고도 (수평 루버)
+    return {h:h/rad,A,g,on,cosi,prof};}
+  // 루버 단면에서의 통과율: 날개 중심이 (0, k·s), 바깥(+x) 끝이 β만큼 내려간다. 광선은 바깥 위에서 φ로 들어온다.
+  function trans(phi,beta,s,d){
+    const c=Math.cos(beta*rad),sn=Math.sin(beta*rad),vx=Math.cos(phi*rad),vy=Math.sin(phi*rad); let pass=0; const N=90;
+    for(let i=0;i<N;i++){const yc=(i+.5)/N*s; let hit=false;
+      for(let k=-6;k<=6&&!hit;k++){const ax=-d/2*c,ay=k*s+d/2*sn,bx=d/2*c,by=k*s-d/2*sn; // 날개 선분
+        // 광선 (0,yc)+t(vx,vy) 와 선분 교차
+        const ex=bx-ax,ey=by-ay,den=vx*ey-vy*ex; if(Math.abs(den)<1e-12)continue;
+        const t=((ax-0)*ey-(ay-yc)*ex)/den, u=((ax-0)*vy-(ay-yc)*vx)/den; if(u>=0&&u<=1&&Math.abs(t)<50)hit=true;}
+      if(!hit)pass++;}
+    return pass/N;}
+  const angOf=S=>P.type?S.g:S.prof; // 수직 핀은 평면에서 수평각(부호 포함)으로 본다
+  const Tof=(S,beta)=>S.on?trans(angOf(S),beta===undefined?P.beta:beta,P.s,P.d):0;
+
+  // ---------- 1년 계산
+  let Y=null;
+  function season(beta){let sI=0,sT=0,wI=0,wT=0;
+    for(const m of [6,7,8,12,1,2])for(let t=5;t<=20;t+=.25){const S=sun(m,t);if(!S.on)continue;const T=trans(angOf(S),beta,P.s,P.d);
+      if(m>=6&&m<=8){sI+=S.cosi;sT+=S.cosi*T;}else{wI+=S.cosi;wT+=S.cosi*T;}}
+    return {sum:sI?sT/sI:0,win:wI?wT/wI:0,view:trans(0,beta,P.s,P.d)};}
+  function year(){
+    const grid=[];for(let m=1;m<=12;m++){const row=[];for(let t=5;t<=20-1e-9;t+=.5){const S=sun(m,t+.25);row.push({S,T:Tof(S),I:S.cosi});}grid.push(row);}
+    const cur=season(P.beta);
+    let best=null;for(let b=-40;b<=70;b+=5){const r=season(b);const sc=(r.win-r.sum)+.25*r.view;if(!best||sc>best.sc)best={b,sc,...r};}
+    Y={grid,cur,best};
+  }
+  // ---------- 그리기
+  let SG=null;
+  function drawSec(){
+    const [g,W,H]=LD.fit(cS), S=sun(P.mon,P.t), T=Tof(S), phi=P.type?Math.abs(angOf(S)):angOf(S), bsign=P.type&&angOf(S)<0?-1:1;
+    const hh=P.hh, k=Math.min((W-40)/(P.rd+3.2),(H-70)/(hh+1.4)), ox=W-30-3*k, gy=H-40; // 창면 x=ox
+    const X=v=>ox-v*k, Yy=v=>gy-v*k; // v: 실 안쪽 깊이(왼쪽), 높이
+    // 실
+    g.fillStyle='rgba(255,255,255,.03)';g.fillRect(X(P.rd),Yy(hh),P.rd*k,hh*k);
+    g.strokeStyle=LD.INK;g.lineWidth=1.4;g.beginPath();g.moveTo(X(P.rd),Yy(0));g.lineTo(X(-3),Yy(0));g.moveTo(X(P.rd),Yy(hh));g.lineTo(X(0),Yy(hh));g.moveTo(X(P.rd),Yy(0));g.lineTo(X(P.rd),Yy(hh));g.stroke();
+    g.fillStyle='#2a2a26';g.fillRect(X(.15),Yy(hh+.45),.3*k,.45*k); // 슬래브 끝
+    g.strokeStyle='rgba(77,163,255,.6)';g.lineWidth=1;g.beginPath();g.moveTo(X(0),Yy(0));g.lineTo(X(0),Yy(hh));g.stroke(); // 유리
+    LD.text(g,P.type?'평면 — 수직 핀 (위 = 실내 쪽)':'단면 — 수평 루버',12,18,{c:LD.INK,size:11});
+    // 날개 (유리 밖 0.4m에 중심)
+    const lx=-.25-P.d/2, n=Math.floor(hh/P.s), c=Math.cos(bsign*P.beta*rad),sn=Math.sin(bsign*P.beta*rad), blades=[];
+    for(let i=0;i<=n;i++){const cy=i*P.s+(hh-n*P.s)/2;blades.push([[lx+P.d/2*c,cy+P.d/2*sn],[lx-P.d/2*c,cy-P.d/2*sn]]);}
+    // 햇빛
+    if(S.on&&phi>0){const vx=Math.cos(phi*rad),vy=Math.sin(phi*rad); let deep=0;
+      for(let i=0;i<28;i++){const y0=(i+.5)/28*hh, x0=lx; // 루버면에서의 점
+        let hit=null; blades.forEach(b=>{const ax=b[0][0],ay=b[0][1],ex=b[1][0]-ax,ey=b[1][1]-ay,dx=-vx,dy=-vy; // 광선 방향: 바깥(−x 쪽이 바깥)
+          // 바깥에서 오는 광선: 시작 (x0 - 3vx, y0 + 3vy) → 실내로 (+vx, -vy)
+          const sx=x0-3*vx,sy=y0+3*vy,rx=vx,ry=-vy,den=rx*ey-ry*ex;if(Math.abs(den)<1e-12)return;
+          const t=((ax-sx)*ey-(ay-sy)*ex)/den,u=((ax-sx)*ry-(ay-sy)*rx)/den;if(u>=0&&u<=1&&t>0&&t<3+P.d*2/vx&&(!hit||t<hit))hit=t;});
+        const sx=x0-3*vx,sy=y0+3*vy;
+        const toFloor=sy/vy, tEnd=Math.min(toFloor, (P.rd-sx)/vx);
+        const p0=[X(sx),Yy(sy)];
+        if(hit){const p1=[X(sx+vx*hit),Yy(sy-vy*hit)];g.strokeStyle='rgba(224,161,90,.25)';g.lineWidth=.8;g.beginPath();g.moveTo(...p0);g.lineTo(...p1);g.stroke();}
+        else{ if(sy-vy*(-sx/vx)>hh+.01)continue; const p1=[X(sx+vx*tEnd),Yy(sy-vy*tEnd)];g.strokeStyle='rgba(240,200,90,.85)';g.lineWidth=1;g.beginPath();g.moveTo(...p0);g.lineTo(...p1);g.stroke();
+          if(tEnd===toFloor)deep=Math.max(deep,sx+vx*tEnd);}}
+      if(deep>0){g.fillStyle='rgba(240,200,90,.35)';g.fillRect(X(deep),Yy(0)-3,(deep)*k,3);LD.dim(g,X(0),Yy(0),X(deep),Yy(0),`일사 깊이 ${deep.toFixed(1)}m`,18,'#e0a15a');}
+      SG=deep;}
+    else SG=0;
+    g.strokeStyle=LD.INK;g.lineWidth=2.2;blades.forEach(b=>{g.beginPath();g.moveTo(X(b[0][0]),Yy(b[0][1]));g.lineTo(X(b[1][0]),Yy(b[1][1]));g.stroke();});
+    LD.text(g,`${P.mon}월 21일 ${hm(P.t)} · 고도 ${S.h.toFixed(0)}° · ${P.type?'수평각':'단면 고도'} ${S.on?phi.toFixed(0)+'°':'—'} · 통과 ${(T*100).toFixed(0)}%`,12,34,{c:S.on?'#e0a15a':LD.DIM});
+    if(!S.on)LD.text(g,S.h<=0?'해가 지평선 아래':'해가 입면 뒤쪽 — 직달일사 없음',12,50,{c:LD.DIM});
+  }
+  function drawHm(){
+    const [g,W,H]=LD.fit(cH), l=40,r=14,t=34,b=30, cols=Y.grid[0].length, cw=(W-l-r)/cols, ch=(H-t-b)/12; SGH={l,t,cw,ch};
+    let mx=0;Y.grid.forEach(row=>row.forEach(c=>mx=Math.max(mx,c.I)));
+    Y.grid.forEach((row,i)=>row.forEach((c,j)=>{const v=c.I*c.T/(mx||1),v0=c.I/(mx||1);
+      g.fillStyle=v0>0?`rgba(240,200,90,${.04+.9*v})`:'#1b1b18';g.fillRect(l+j*cw,t+i*ch,cw-1,ch-1);
+      if(v0>0&&c.T<.02){g.strokeStyle='rgba(77,163,255,.35)';g.lineWidth=.6;g.beginPath();g.moveTo(l+j*cw+1,t+i*ch+ch-2);g.lineTo(l+j*cw+cw-2,t+i*ch+1);g.stroke();}}));
+    const ci=P.mon-1,cj=Math.floor((P.t-5)/.5); g.strokeStyle=LD.RED;g.lineWidth=1.4;g.strokeRect(l+cj*cw-.5,t+ci*ch-.5,cw,ch);
+    for(let i=0;i<12;i++)LD.text(g,(i+1)+'월',l-6,t+i*ch+ch/2+3,{a:'right',c:[5,6,7].includes(i)?LD.RED:[11,0,1].includes(i)?LD.BLUE:LD.DIM});
+    for(let h=6;h<=20;h+=2)LD.text(g,h+'시',l+(h-5)/.5*cw,H-b+14,{a:'center'});
+    LD.text(g,`여름(6–8월) ${(Y.cur.sum*100).toFixed(0)}% 들어옴 · 겨울(12–2월) ${(Y.cur.win*100).toFixed(0)}% 들어옴`,12,18,{c:LD.INK,size:11});
+  }
+  let SGH=null;
+  function stats(){
+    const S=sun(P.mon,P.t), c=Y.cur, bst=Y.best, gap=P.s-P.d*Math.abs(Math.sin(P.beta*rad));
+    LD.stats(out,[
+      ['지금 통과',S.on?(Tof(S)*100).toFixed(0)+'%':'직달 없음'],['일사 깊이',SG?SG.toFixed(1)+' m':'—'],
+      ['여름 들어옴',(c.sum*100).toFixed(0)+'%',c.sum>.4?'ng':''],['겨울 들어옴',(c.win*100).toFixed(0)+'%'],
+      ['정면 조망 개방',(c.view*100).toFixed(0)+'%',c.view<.3?'ng':''],['날개 틈 (정면)',Math.max(0,gap).toFixed(2)+' m'],
+      ['추천 고정 각도',`${bst.b}° (여름 ${(bst.sum*100).toFixed(0)}% · 겨울 ${(bst.win*100).toFixed(0)}% · 조망 ${(bst.view*100).toFixed(0)}%)`],['입면',DIRS.find(d=>d[1]===P.fa)[0]+'향 · 위도 '+P.lat+'°'],
+    ],[2,3,6],'태양 위치는 매월 21일 진태양시 기준 천문 공식으로 구했다. 수평 루버는 단면에 투영한 고도(프로파일 각), 수직 핀은 입면 법선과의 수평각으로 날개 사이를 지나는 광선 비율을 계산하고, 입사각 코사인으로 가중해 여름 · 겨울 평균을 냈다. 확산광 · 반사광 · 날개 두께는 넣지 않았다. 추천 각도는 (겨울 − 여름) + 0.25 × 조망이 가장 큰 고정 각도.');
+  }
+  function draw(){drawSec();drawHm();stats();}
+  // 조작: 단면 위아래 드래그 = 각도, 히트맵 클릭 = 시점
+  let dy=null;
+  cS.addEventListener('pointerdown',e=>{dy=e.clientY;cS.setPointerCapture(e.pointerId);});
+  cS.addEventListener('pointermove',e=>{if(dy===null)return;P.beta=Math.max(-60,Math.min(75,Math.round(P.beta+(e.clientY-dy)*.4)));dy=e.clientY;refresh();draw();});
+  cS.addEventListener('pointerup',()=>{dy=null;year();draw();});
+  cH.addEventListener('click',e=>{const r=cH.getBoundingClientRect(),j=Math.floor((e.clientX-r.left-SGH.l)/SGH.cw),i=Math.floor((e.clientY-r.top-SGH.t)/SGH.ch);
+    if(i>=0&&i<12&&j>=0&&j<Y.grid[0].length){P.mon=i+1;P.t=5+j*.5+.25;refresh();draw();}});
+  let lk='';app.demo={step:t=>{P.t=Math.round((12+6*Math.sin(t*.5))*4)/4;const b=Math.round(25+30*Math.sin(t*.13));const key=b+'/'+P.type;P.beta=b;if(key!==lk){lk=key;year();}draw();},stop:()=>refresh()};
+  LabIO(app,{name:'louver',state:()=>({P}),load:o=>{Object.assign(P,o.P||{});refresh();},redraw:()=>{year();draw();}});
+  addEventListener('resize',draw); year(); draw();
 })();
 // LAB 03 — 구조 그리드 → 골조
 // 평면에서 그리드 축을 끌어 스팬을 바꾸면 기둥 · 보 · 슬래브가 생기고, 개략 부재 크기와 물량이 나온다.
