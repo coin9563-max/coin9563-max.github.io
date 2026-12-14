@@ -434,6 +434,7 @@ pre.code.ask .f{color:var(--mute)}
 .cv .iso{cursor:grab}.cv .top{cursor:crosshair}
 .cv.sheet canvas{background:#fbfbf8;border:0}
 .hint{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:6px}
+@media (min-width:901px){.app>.lctl{grid-row:1/span 4;align-self:start}}
 .nls{grid-column:2;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
 .nls div{background:#0c0d0b;padding:10px 12px}.nls span{display:block;font-size:12px;color:var(--mute)}.nls b{font-family:var(--mono);font-weight:500;font-size:15px}
 .nls .hi b{color:#b6d36b}.nls .ng b{color:#ff6b4a!important}
@@ -1277,9 +1278,9 @@ LABS = {
     d='실 6개의 면적 · 채광 · 인접 조건에 가중치를 주고, 평면 대안 수백 개 중 기준을 넘으면서 서로 다른 안만 골라낸다.',
     long='실 6개를 대지에 나눠 넣는 평면을 수백 개 만들고, 형태 · 채광(남쪽) · 인접 · 현관(북쪽) 점수에 가중치를 곱해 합산한다. 기준 점수를 넘으면서 서로 충분히 다른 안만 위에 남는다.',
     body='<div class="lbody"><div class="lctl"></div><div class="lout"><p class="lsum"></p><div class="lhist"></div><div class="lpick"></div><p class="k">점수순 상위 96개 · 흐린 칸은 기준 미달, 테두리는 선택된 안</p><div class="lgrid"></div></div></div>'),
-  'northlight': dict(no='02', cat='REGULATION', en='NORTH SETBACK ENVELOPE', ko='정북 일조사선 매스', t='정북 일조사선 매스', js='lab_northlight.js',
-    d='대지 꼭짓점을 끌면 정북 일조사선 · 대지안의 공지 · 건폐율 · 용적률로 허용 볼륨과 실제 가능한 연면적이 바로 나온다.',
-    long='전용 · 일반주거지역에서는 정북 방향 경계로부터 높이 10m까지는 1.5m, 그 위로는 높이의 절반만큼 떨어져야 한다(건축법 시행령 제86조). 대지 모양을 직접 그리면 이 사선과 건폐율 · 용적률을 함께 걸어, 어느 법규가 연면적을 결정하는지 보여 준다. 도로 사선 · 높이 제한 완화 등은 반영하지 않은 스터디용 계산이다.'),
+  'northlight': dict(no='02', cat='REGULATION', en='MAX LEGAL MASS', ko='법정 최대 매스', t='법정 최대 매스', js='lab_northlight.js',
+    d='대지를 그리고 도로 변을 고른 뒤 용도지역 · 건폐율 · 용적률을 넣으면 정북 일조사선 · 건축선 후퇴 · 인접대지 띄움을 모두 걸어 법적으로 가능한 최대 매스가 나온다.',
+    long='층마다 허용 바닥판을 다각형으로 계산한다. 도로 변은 건축선 후퇴, 나머지 변은 인접대지 띄움만큼 줄이고, 전용 · 일반주거지역이면 정북 경계에서 높이 10m까지 1.5m, 그 위로 높이의 절반만큼 띄운다(건축법 시행령 제86조). 정북 쪽이 도로면 도로 반대편 경계선이 기준이다. 건폐율은 1층을 북쪽부터 잘라 맞추고, 용적률은 아래층부터 쌓되 마지막 층을 잘라 남은 연면적을 끝까지 쓴다. 어느 법규가 매스를 결정하는지가 함께 나온다.'),
   'frame': dict(no='03', cat='STRUCTURE', en='STRUCTURAL GRID → FRAME', ko='구조 그리드 · 골조', t='구조 그리드 → 골조', js='lab_frame.js',
     d='그리드 축선을 끌어 스팬을 바꾸면 기둥 · 보 · 슬래브 분해 아이소와 개략 부재 크기 · 물량이 바로 나온다.',
     long='평면에서 축선을 끌어 스팬을 바꾸고, 구조 방식과 층수를 고르면 골조가 층별로 분해된 아이소로 그려진다. 보 춤은 스팬비, 기둥은 가장 큰 부담 면적의 축력으로 잡은 계획 단계 개략치다. 스팬과 기둥 수, 보 춤 사이의 맞바꿈을 눈으로 확인하는 도구.'),
@@ -1296,8 +1297,8 @@ LABS = {
     d='방위 · 창 면적비 · 평면 깊이 · 차양 · 유리를 바꾸면 주광률 분포와 주광 영역, 여름 시간별 냉방 부하, 겨울 난방 부하가 다시 계산된다.',
     long='창을 키우면 안쪽까지 밝아지지만 일사로 냉방 피크가 오른다. 단면에서는 BRE 평균 주광률식으로 깊이별 주광률과 DF 2% 이상인 주광 영역을, 오른쪽에서는 서울 7월 맑은 날의 태양 위치로 창면 일사와 차양 그림자를 30분마다 구해 일사 · 전도 · 내부 발열 부하를 쌓는다. 오피스 평면 깊이와 입면 창 비율을 정할 때 쓰는 판단이다.'),
   'parking': dict(no='05', cat='OPTIMIZATION', en='PARKING LAYOUT', ko='주차 배치', t='주차 배치', js='lab_parking.js',
-    d='대지 꼭짓점을 끌면 주차 모듈을 36개 각도로 깔아 보고 가장 많이 들어가는 배치와 법정 대수 충족 여부가 나온다.',
-    long='직각주차 모듈(구획 + 차로 + 구획)을 5° 간격 36개 각도, 오프셋, 세로 연결 차로 위치를 바꿔 가며 깔아 보고 가장 많이 들어가는 안을 고른다. 오른쪽 그래프는 각도별 최대 대수이고, 막대를 누르면 그 각도의 배치를 볼 수 있다. 용도별 시설면적으로 법정 대수와 비교한다.'),
+    d='도로 변에서 출입구나 지하 · 상층 램프를 내고, 법정 차로 폭 · 구획 · 회전 궤적 · 코어 자리를 지키면서 가장 많이 들어가는 주차 배치를 찾는다.',
+    long='도로로 지정한 변에서 모퉁이를 5m 띄워 출입구를 내고, 지하나 상층이면 층고와 경사(직선 17% 이하)로 램프 길이를, 50대 이상이면 2차로 폭을 잡는다. 직각주차 모듈을 도로 · 대지 변 방향과 15° 간격 각도, 오프셋, 연결 차로 위치를 바꿔 깔고, 램프가 닿는 차로에서 이어진 차로만 셈에 넣는다. 차로가 만나는 곳마다 회전 궤적을 그려 걸리는 구획을 빼고, 코어는 차로를 끊지 않는 주차 띠 안에서 구획을 가장 적게 잃는 자리에 둔다. 확장형 30% · 장애인 3%를 섞어 법정 대수와 비교한다.'),
   'sun': dict(no='06', cat='SIMULATION', en='SOLAR ACCESS', ko='동지 일조 시간', t='동지 일조 시간', js='lab_sun.js',
     d='건물을 끌어 옮기면 대지 1m 격자마다 동지 09~15시 연속 일조 시간과 시각별 그림자가 다시 계산된다.',
     long='위도와 날짜로 태양 위치를 구하고, 1m 격자마다 해 쪽으로 광선을 쏘아 건물에 막히는지 10분 간격으로 확인한다. 왼쪽은 09~15시 연속 일조 시간 지도와 2시간 경계선, 오른쪽은 선택 시각의 그림자와 태양 궤적이다. 배치 단계에서 동 간격과 높이를 정할 때 쓴다.'),
