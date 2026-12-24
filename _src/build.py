@@ -97,6 +97,17 @@ main{padding:0 clamp(16px,4vw,48px)}
 /* project */
 .hero{margin:0 calc(-1*clamp(16px,4vw,48px))}
 .hero img{width:100%;height:auto}
+.film{position:relative;height:min(56.25vw,calc(100svh - 62px));background:#000;overflow:hidden}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;outline:0}
+.film .fc{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000;color:#fff;font:inherit;cursor:pointer;overflow:hidden}
+.film .fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.film .fc::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,.08) 34%)}
+.film .fc i{position:absolute;z-index:1;left:50%;top:50%;width:clamp(54px,6vw,84px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.85);border-radius:50%;background:rgba(0,0,0,.38);transition:background .25s}
+.film .fc i::after{content:"";position:absolute;left:41%;top:31%;width:28%;height:38%;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+.film .fc:hover i{background:rgba(0,0,0,.62)}
+.film .fc:focus-visible{outline:2px solid #fff;outline-offset:-6px}
+.film .fc span{position:absolute;z-index:1;left:clamp(16px,4vw,48px);bottom:clamp(12px,2vw,24px);font-size:clamp(12.5px,1vw,14.5px)}
+.film.on .fc{display:none}
 .phead{max-width:var(--max);margin:64px auto 40px;display:grid;grid-template-columns:5fr 7fr;gap:40px}
 .phead .no{color:var(--mute);font-size:14px}
 .phead h1{font-size:clamp(30px,4vw,48px);line-height:1.15;margin-top:6px;font-weight:600;letter-spacing:-.035em}
@@ -1058,6 +1069,14 @@ def page(title, body, root, dark=False, on='', desc='', og='og-card.jpg'):
 def para(t):
     return ''.join(f'<p>{E(x)}</p>' for x in t.split('\n\n') if x.strip()).replace('\n', '<br>')
 
+def film_hero(p, r):
+    """도입부 영상: 첫 장면 렌더를 표지로 두고 누르면 소리와 함께 재생. film=(파일 이름, 길이)"""
+    f, ln = p['film']; d = f'{OUT}/vid/{f}.mp4'
+    if not os.path.exists(d): shutil.copy(f'{VID}/{f}.mp4', d)
+    im = pic(_hz(p['hero']), r, alt=p['title'], sizes='100vw', ws=(800, 1200, 1800, 2400)).replace('loading="lazy"', 'fetchpriority="high"')
+    return f'''<div class="hero film"><video src="{r}vid/{f}.mp4" preload="none" playsinline></video><button class="fc" type="button" aria-label="{E(p['title'])} 영상 재생 — {ln}, 소리 있음">{im}<i aria-hidden="true"></i><span>영상 {ln} · 소리 있음</span></button></div>
+<script>(function(){{var f=document.querySelector('.film'),v=f.querySelector('video'),b=f.querySelector('button');b.onclick=function(){{f.classList.add('on');v.controls=true;v.focus();v.play()}};v.onended=function(){{if(document.fullscreenElement)document.exitFullscreen();if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen();v.controls=false;v.currentTime=0;f.classList.remove('on')}}}})()</script>'''
+
 def block(b, root):
     k = b[0]
     if k == 'narrow':
@@ -1200,7 +1219,7 @@ def detail(p, prv, nxt, folder, back):
     meta = ''.join(f'<dt>{E(a)}</dt><dd>' + (f'<a href="{E(b)}" target="_blank" rel="noopener">{E(b.split("//")[-1].rstrip("/"))} ↗</a>' if b.startswith('http') else E(b)) + '</dd>' for a, b in p['meta'])
     en = f'<p class="en">{E(p["intro_en"])}</p>' if p.get('intro_en') else ''
     sub = f'<small>{E(p["sub"])}</small>' if p.get('sub') else ''
-    hero = block(('video', p['hero_video']), r).replace('class="blk vid"', 'class="hero"') if p.get('hero_video') else f'<div class="hero">{pic(_hz(p["hero"]), r, alt=p["title"], sizes="100vw", ws=(800, 1200, 1800, 2400)).replace('loading="lazy"', 'fetchpriority="high"')}</div>'
+    hero = film_hero(p, r) if p.get('film') else block(('video', p['hero_video']), r).replace('class="blk vid"', 'class="hero"') if p.get('hero_video') else f'<div class="hero">{pic(_hz(p["hero"]), r, alt=p["title"], sizes="100vw", ws=(800, 1200, 1800, 2400)).replace('loading="lazy"', 'fetchpriority="high"')}</div>'
     no = f'{p["no"]} — ' if p.get('no') else ''
     head = f'''{hero}
 <section class="phead"><div><div class="no">{no}{E(p["kind"])}</div><h1>{E(p["title"])}{sub}</h1><dl>{meta}</dl></div>

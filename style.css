@@ -30,6 +30,17 @@ main{padding:0 clamp(16px,4vw,48px)}
 /* project */
 .hero{margin:0 calc(-1*clamp(16px,4vw,48px))}
 .hero img{width:100%;height:auto}
+.film{position:relative;height:min(56.25vw,calc(100svh - 62px));background:#000;overflow:hidden}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;outline:0}
+.film .fc{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000;color:#fff;font:inherit;cursor:pointer;overflow:hidden}
+.film .fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.film .fc::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,.08) 34%)}
+.film .fc i{position:absolute;z-index:1;left:50%;top:50%;width:clamp(54px,6vw,84px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.85);border-radius:50%;background:rgba(0,0,0,.38);transition:background .25s}
+.film .fc i::after{content:"";position:absolute;left:41%;top:31%;width:28%;height:38%;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+.film .fc:hover i{background:rgba(0,0,0,.62)}
+.film .fc:focus-visible{outline:2px solid #fff;outline-offset:-6px}
+.film .fc span{position:absolute;z-index:1;left:clamp(16px,4vw,48px);bottom:clamp(12px,2vw,24px);font-size:clamp(12.5px,1vw,14.5px)}
+.film.on .fc{display:none}
 .phead{max-width:var(--max);margin:64px auto 40px;display:grid;grid-template-columns:5fr 7fr;gap:40px}
 .phead .no{color:var(--mute);font-size:14px}
 .phead h1{font-size:clamp(30px,4vw,48px);line-height:1.15;margin-top:6px;font-weight:600;letter-spacing:-.035em}
